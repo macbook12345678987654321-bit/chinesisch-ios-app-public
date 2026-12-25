@@ -1,0 +1,322 @@
+我是北京人。|Ich bin aus Peking.
+你叫什么名字？你的名字？|Wie heißt du? Dein Name?
+她是我姐姐。|Sie ist meine große Schwester.
+她有个十岁的女儿。|Sie hat eine zehnjährige Tochter.
+你的家人呢？|Und deine Familie?
+我们是朋友。|Wir sind Freunde.
+我们不是好朋友。|Wir sind keine guten Freunde.
+那是他们家。|Das ist ihr Zuhause.
+我是他姐姐的朋友。|Ich bin ein Freund seiner Schwester.
+我们是她的孩子。|Wir sind ihre Kinder.
+我们有很多水。|Wir haben viel Wasser.
+我很喜欢你。|Ich mag dich sehr.
+我不喜欢你。|Ich mag dich nicht.
+他们做什么呢？|Was machen sie?
+你很喜欢她。|Du magst sie sehr.
+妈妈，我想你！|Mama, ich vermisse dich!
+我真的不要。|Ich will wirklich nicht.
+我什么也没有想。|Ich habe an gar nichts gedacht.
+爸爸，我爱你。|Papa, ich hab dich lieb.
+你们要什么？|Was möchtet ihr?
+我爱北京。|Ich liebe Peking.
+那些都是什么？|Was ist das alles?
+这些都是他的朋友。|Das sind alles seine Freunde.
+你不在北京。|Du bist nicht in Peking.
+你在哪里？|Wo bist du?
+你都在做什么？|Was machst du so?
+他们在那儿。|Sie sind dort.
+你那里怎么样？|Wie ist es bei dir?
+我们五点半。|Wir um halb sechs.
+有时间请你吃饭。|Wenn ich Zeit habe, lade ich dich zum Essen ein.
+我们现在在这里。|Wir sind jetzt hier.
+我现在做什么好呢？|Was soll ich jetzt am besten tun?
+我一分钱也没有。|Ich habe keinen Cent.
+我买了一点小东西。|Ich habe ein paar Kleinigkeiten gekauft.
+你今天怎么样？|Wie geht es dir heute?
+明天吃晚饭。|Morgen essen wir zu Abend.
+我妈妈没有工作。|Meine Mutter hat keine Arbeit.
+我在这工作了六年。|Ich habe hier sechs Jahre gearbeitet.
+这是她的工作。|Das ist ihre Arbeit.
+你工作太多了。|Du arbeitest zu viel.
+我在一家小公司工作。|Ich arbeite in einer kleinen Firma.
+你的问题是什么？|Was ist deine Frage?
+我要问你几个问题。|Ich möchte dir ein paar Fragen stellen.
+那你怎么回家？|Und wie kommst du nach Hause?
+她不想说话。|Sie möchte nicht reden.
+她也很会说话。|Sie kann auch gut reden.
+这个你要问医生。|Das musst du den Arzt fragen.
+我现在不能说话。|Ich kann gerade nicht sprechen.
+你想听到什么？|Was möchtest du hören?
+时间去哪儿了？|Wo ist die Zeit geblieben?
+房间里有一个人。|Im Zimmer ist jemand.
+时间到了吗？|Ist es schon Zeit?
+我一小时后到。|Ich bin in einer Stunde da.
+你这是要去哪儿？|Wohin willst du denn?
+这是你的房间。|Das ist dein Zimmer.
+我们去问问她。|Lass uns sie fragen.
+那边是我的车。|Dort drüben steht mein Auto.
+我现在有个新手机号。|Ich habe jetzt eine neue Handynummer.
+我有个东西给你。|Ich habe etwas für dich.
+给我回电话。|Ruf mich zurück.
+很高兴听到您的电话。|Schön, dass Sie anrufen.
+他们还在外边。|Sie sind noch draußen.
+你明天还要早上八点起床。|Du musst morgen doch um acht aufstehen.
+我们还有很多工作要做。|Wir haben noch viel Arbeit vor uns.
+我觉得她不在家。|Ich glaube, sie ist nicht zu Hause.
+你觉得好看吗？|Findest du das schön?
+你怎么还在说话？|Warum redest du immer noch?
+你妹妹还小。|Deine kleine Schwester ist noch klein.
+你觉得冷吗？|Ist dir kalt?
+还有没有人？|Ist noch jemand da?
+我非常爱我的孩子。|Ich liebe meine Kinder sehr.
+还有谁知道吗？|Weiß das noch jemand?
+我知道这是怎么回事。|Ich weiß, was hier los ist.
+我找到一个新朋友。|Ich habe einen neuen Freund gefunden.
+你怎么知道我们在这里？|Woher weißt du, dass wir hier sind?
+我在找我的孩子。|Ich suche mein Kind.
+你不认识她。|Du kennst sie nicht.
+我都还不知道你的名字。|Ich weiß noch nicht einmal deinen Namen.
+你找到什么了吗？|Hast du etwas gefunden?
+我不知道他们在哪里。|Ich weiß nicht, wo sie sind.
+不是什么大事。|Das ist keine große Sache.
+他还在医院里。|Er ist noch im Krankenhaus.
+这真的可以吗？|Geht das wirklich?
+我们谁都不认识。|Wir kennen niemanden.
+你可以来这边。|Du kannst hierherkommen.
+他们在找什么？|Was suchen sie?
+没有人知道。|Niemand weiß es.
+三点可以吗？|Geht es um drei?
+我是他的爷爷。|Ich bin sein Großvater.
+我问你一下。|Ich frage dich mal etwas.
+你眼睛真漂亮。|Du hast wunderschöne Augen.
+你休息一下。|Ruh dich kurz aus.
+你丈夫在找我。|Dein Mann sucht mich.
+可以再高一点吗？|Geht es noch etwas höher?
+那是我最喜欢的车。|Das ist mein Lieblingsauto.
+你有没有那么多？|Hast du so viel?
+不要想那么多。|Denk nicht so viel nach.
+我不喜欢鱼。|Ich mag keinen Fisch.
+她还跟你说了什么？|Was hat sie dir noch gesagt?
+他是一个不错的孩子。|Er ist ein guter Junge.
+一起吃晚饭和看电影。|Zusammen zu Abend essen und einen Film sehen.
+我做的饭还不错。|Ich koche ganz gut.
+喜欢男孩儿还是女孩儿？|Lieber einen Jungen oder ein Mädchen?
+要和我一起去吗？|Möchtest du mitkommen?
+我们一起工作了两年。|Wir haben zwei Jahre zusammengearbeitet.
+要喝咖啡吗？|Möchtest du Kaffee?
+和你在一起。|Mit dir zusammen sein.
+你想跟我们一起回家吗？|Möchtest du mit uns nach Hause gehen?
+你爸爸跟你问好。|Dein Papa lässt dich grüßen.
+他在我后面。|Er ist hinter mir.
+不想在外面吃饭。|Ich möchte nicht auswärts essen.
+外面有人吗？|Ist draußen jemand?
+往你这边来了。|Er kommt auf dich zu.
+我们走这里。|Wir gehen hier lang.
+现在你们可以走了。|Jetzt könnt ihr gehen.
+我在路上。|Ich bin unterwegs.
+那是我们的下一站。|Das ist unsere nächste Station.
+在机场看见你。|Ich sehe dich am Flughafen.
+这是从哪里来的？|Wo kommt das her?
+你觉得还有多远？|Was meinst du, wie weit es noch ist?
+门口有人要见你。|Am Eingang möchte dich jemand sprechen.
+这是我睡觉的床。|Das ist das Bett, in dem ich schlafe.
+我一个人进去。|Ich gehe allein hinein.
+现在出去吃饭。|Wir gehen jetzt essen.
+你一会儿再来可以吗？|Kannst du etwas später wiederkommen?
+我很快回来。|Ich bin gleich zurück.
+你回来吧。|Komm zurück.
+你现在还在等什么？|Worauf wartest du noch?
+他怎么出去的？|Wie ist er hinausgekommen?
+我不想坐下来。|Ich möchte mich nicht setzen.
+他们下去了。|Sie sind hinuntergegangen.
+你等一下好吗？|Wartest du bitte kurz?
+晚上出来吧。|Komm heute Abend raus.
+你没有看过电影吗？|Hast du den Film nicht gesehen?
+你过来看看。|Komm her und schau mal.
+那我们回去吧。|Dann gehen wir zurück.
+我今天出去。|Ich gehe heute aus.
+叫他跑步过来。|Er soll im Laufschritt herkommen.
+他高兴得很。|Er freut sich riesig.
+我们做得很好。|Wir haben das gut gemacht.
+我学得还可以。|Ich lerne ganz ordentlich.
+我经常听人这么说。|Das höre ich oft.
+在哪里跳舞？|Wo wird getanzt?
+你的丈夫说得对。|Dein Mann hat recht.
+你昨天晚上跑哪儿去了？|Wo hast du gestern Abend gesteckt?
+你准备什么时候去考试？|Wann willst du die Prüfung machen?
+他们一年来四次。|Sie kommen viermal im Jahr.
+我什么都做错。|Ich mache alles falsch.
+她是我高中老师。|Sie ist meine Lehrerin aus der Oberstufe.
+你准备好开始了吗？|Bist du bereit anzufangen?
+下次我多买一些。|Nächstes Mal kaufe ich mehr.
+我也不记得。|Ich erinnere mich auch nicht.
+我有没有听错？|Habe ich mich verhört?
+我怎么会忘呢？|Wie könnte ich das vergessen?
+我还是不懂。|Ich verstehe es immer noch nicht.
+我去给你准备晚饭。|Ich mache dir das Abendessen.
+我们只见过一次面。|Wir haben uns nur einmal getroffen.
+为什么你会在这儿？|Warum bist du hier?
+你就是不喜欢她。|Du magst sie einfach nicht.
+不能让妹妹不高兴。|Wir dürfen die kleine Schwester nicht traurig machen.
+已经有人来了。|Es ist schon jemand gekommen.
+我就说到这里。|Mehr sage ich dazu nicht.
+为什么你不喜欢？|Warum gefällt es dir nicht?
+你看上去很累。|Du siehst müde aus.
+我已经给你送过去了。|Ich habe es dir schon geschickt.
+我想知道为什么。|Ich möchte wissen, warum.
+喜欢就好。|Hauptsache, es gefällt dir.
+我最喜欢的就是跑步了。|Am liebsten jogge ich.
+她为什么不在这儿？|Warum ist sie nicht hier?
+我已经跟你说了。|Ich habe es dir schon gesagt.
+回来就好。|Hauptsache, du bist wieder da.
+所以我们是朋友了。|Dann sind wir also Freunde.
+半个小时就要下班了。|In einer halben Stunde ist Feierabend.
+我只想让你知道。|Ich will nur, dass du es weißt.
+为什么问我？|Warum fragst du mich?
+你别站在外边。|Bleib nicht draußen stehen.
+已经出来了吗？|Ist es schon herausgekommen?
+你有客人了。|Du hast Besuch.
+他是个男人。|Er ist ein Mann.
+男人就是这样。|So sind Männer eben.
+爷爷老是这样的。|Opa ist immer so.
+你和你的同事们。|Du und deine Kollegen.
+那让你看起来很老。|Das macht dich alt.
+去问你叔叔吧。|Frag doch deinen Onkel.
+你的腿怎么回事？|Was ist mit deinem Bein?
+你嘴里是什么？|Was hast du da im Mund?
+我们好像在哪儿见过。|Ich glaube, wir haben uns schon einmal gesehen.
+就像你在家一样。|Ganz wie bei dir zu Hause.
+天下的妈妈都是一样的。|Mütter sind überall auf der Welt gleich.
+但是我和你不一样。|Aber ich bin anders als du.
+我们都一样。|Wir sind alle gleich.
+好像是学生。|Das scheint ein Student zu sein.
+我好像看到他了。|Ich glaube, ich habe ihn gesehen.
+我比较喜欢晴天。|Sonnige Tage mag ich lieber.
+你觉得合适吗？|Findest du das passend?
+你现在想试试吗？|Willst du es jetzt probieren?
+我买了条蓝裙子。|Ich habe einen blauen Rock gekauft.
+这是我的衬衫。|Das ist mein Hemd.
+我觉得我们可以试一下。|Ich finde, wir können es versuchen.
+明天会更好。|Morgen wird es besser.
+你们最好吃饱。|Ihr esst euch am besten satt.
+我们再做一个蛋糕。|Wir backen noch einen Kuchen.
+但是这个不是糖。|Aber das ist kein Zucker.
+快把我的电脑还给我！|Gib mir sofort meinen Computer zurück!
+你忘了带我的裤子。|Du hast vergessen, meine Hose mitzubringen.
+你真的要吃方便面？|Willst du wirklich Instantnudeln essen?
+那就不要喝酒。|Dann trink keinen Alkohol.
+我带了位客人。|Ich habe einen Gast mitgebracht.
+他是送外卖的。|Er liefert Essen aus.
+让爸爸带你去。|Lass dich von Papa hinbringen.
+你要带我去哪里？|Wohin bringst du mich?
+但是很安静。|Aber es ist sehr ruhig.
+我的房子就是你的房子。|Mein Haus ist auch dein Haus.
+现在干什么？|Was machen wir jetzt?
+放在里面就好。|Leg es einfach hinein.
+她现在来干什么？|Was will sie jetzt hier?
+我一小时前洗澡了。|Ich habe vor einer Stunde geduscht.
+现在去洗澡吧。|Geh jetzt duschen.
+我到处都问过了。|Ich habe überall gefragt.
+带上你的牙刷。|Nimm deine Zahnbürste mit.
+那你把鸡蛋放在哪儿？|Und wo tust du die Eier hin?
+我放下苹果。|Ich lege den Apfel hin.
+是个老地方了。|Das ist ein altbekannter Ort.
+附近有没有电话？|Gibt es hier in der Nähe ein Telefon?
+我到附近看看。|Ich sehe mich in der Gegend um.
+把地图给我。|Gib mir die Karte.
+我不喜欢这个地方。|Ich mag diesen Ort nicht.
+我看见她在公园跑步。|Ich habe sie im Park joggen sehen.
+我马上就好。|Ich bin gleich fertig.
+我马上回去。|Ich gehe sofort zurück.
+马上就可以吃饭了。|Das Essen ist gleich fertig.
+我马上送你去医院。|Ich bringe dich sofort ins Krankenhaus.
+我会离开几天。|Ich bin ein paar Tage weg.
+哪儿方便哪儿吃。|Wir essen, wo es gerade passt.
+我们可以出发了吗？|Können wir los?
+这儿安全吗？|Ist es hier sicher?
+我们得出发了。|Wir müssen los.
+到时候我去接你。|Ich hole dich dann ab.
+他们在船上。|Sie sind auf dem Schiff.
+电影马上就要开始了。|Der Film fängt gleich an.
+请你离开我的房间。|Verlass bitte mein Zimmer.
+让我女儿接电话。|Lass meine Tochter ans Telefon.
+这里也没有她的照片。|Hier ist auch kein Foto von ihr.
+我决定来看看你。|Ich habe beschlossen, dich zu besuchen.
+您打算怎么做？|Wie wollen Sie vorgehen?
+因为他已经决定了。|Weil er sich schon entschieden hat.
+你走在太阳下面。|Du läufst in der Sonne.
+越看越可爱。|Je länger man hinsieht, desto niedlicher.
+我在春天等你。|Ich warte im Frühling auf dich.
+没有一点风。|Es weht kein bisschen Wind.
+真是个聪明人。|Ein wirklich kluger Mensch.
+但他很聪明。|Aber er ist klug.
+告诉我你害怕什么。|Sag mir, wovor du Angst hast.
+他跳舞跳得好。|Er tanzt gut.
+我听说过这个地方。|Ich habe von diesem Ort gehört.
+小马去哪里了？|Wo ist das kleine Pferd hin?
+牛肉面包太好吃了。|Das Brot mit Rindfleisch ist köstlich.
+我以前也是。|Ich früher auch.
+你刚才那是怎么回事？|Was war das eben mit dir?
+我说了半天了。|Ich rede schon die ganze Zeit.
+刚刚那是怎么回事？|Was war das gerade?
+你哥哥最近怎么样？|Wie geht es deinem Bruder in letzter Zeit?
+那是以前的事了。|Das ist lange her.
+他刚才说什么？|Was hat er eben gesagt?
+以后你能教我吗？|Kannst du es mir später beibringen?
+你真的很认真。|Du nimmst das wirklich ernst.
+我儿子上小学三年级。|Mein Sohn geht in die dritte Klasse.
+他作业很多。|Er hat viele Hausaufgaben.
+我喜欢简单一点。|Ich mag es etwas einfacher.
+这对你一点儿也不难。|Für dich ist das überhaupt nicht schwer.
+你得问清楚。|Du musst genau nachfragen.
+慢慢我才明白了。|Erst nach und nach habe ich es verstanden.
+回答我们的问题。|Beantworte unsere Fragen.
+看得很清楚。|Man sieht es ganz deutlich.
+我再查一下吧。|Ich sehe noch einmal nach.
+爱就大声说出来。|Wenn du liebst, sag es laut.
+那是我的声音。|Das ist meine Stimme.
+我也没有办法了。|Ich weiß mir auch keinen Rat mehr.
+我们还有别的办法。|Wir haben noch eine andere Möglichkeit.
+我必须回家了。|Ich muss nach Hause.
+我必须离开。|Ich muss gehen.
+这对他很重要。|Das ist ihm wichtig.
+我们需要回家。|Wir müssen nach Hause.
+我应该很聪明。|Ich bin wohl ziemlich klug.
+你们去会议室。|Geht in den Besprechungsraum.
+我打算让你参加。|Ich möchte, dass du mitmachst.
+我在我的办公室。|Ich bin in meinem Büro.
+经理今天不在。|Der Chef ist heute nicht da.
+应该不知道吧。|Er weiß es wohl nicht.
+很高兴你同意。|Schön, dass du einverstanden bist.
+我需要个住的地方。|Ich brauche eine Unterkunft.
+今天的会我必须参加。|An der Besprechung heute muss ich teilnehmen.
+请让我来帮助你。|Lass mich dir bitte helfen.
+我们需要做什么呢？|Was müssen wir tun?
+把你的电话号码记下来。|Schreib deine Telefonnummer auf.
+我收到你的来信。|Ich habe deinen Brief bekommen.
+世界是我们的。|Die Welt gehört uns.
+我想听音乐。|Ich möchte Musik hören.
+你喜欢那表演吗？|Hat dir die Aufführung gefallen?
+故事就是这样。|So ist die Geschichte.
+她从哪个国家来？|Aus welchem Land kommt sie?
+来点音乐听听吧。|Machen wir etwas Musik an.
+我相信很好吃。|Ich glaube, das schmeckt gut.
+以为我不知道。|Er dachte, ich wüsste es nicht.
+这样的回答你满意吗？|Bist du mit dieser Antwort zufrieden?
+我当然想知道。|Natürlich möchte ich das wissen.
+你不要哭。|Weine nicht.
+我知道你很难过。|Ich weiß, dass du traurig bist.
+我当然相信你。|Natürlich glaube ich dir.
+我说我愿意帮忙。|Ich habe gesagt, dass ich gern helfe.
+我不习惯这样。|Das bin ich nicht gewohnt.
+我还以为你回家了。|Ich dachte, du wärst nach Hause gegangen.
+我不知道发生了什么事情。|Ich weiß nicht, was passiert ist.
+现在觉得特别开心。|Jetzt bin ich richtig glücklich.
+我们结婚吧！|Lass uns heiraten!
+他一定在这里。|Er ist bestimmt hier.
+我一定会去的。|Ich gehe auf jeden Fall hin.
+她是四月出生的。|Sie ist im April geboren.
+然后等她不哭了。|Und dann warten, bis sie nicht mehr weint.
+下午下班再跟你聊。|Ich rede heute nach Feierabend mit dir.
+那我们就不聊天了。|Dann unterhalten wir uns eben nicht.
+我想了好多。|Ich habe viel nachgedacht.
