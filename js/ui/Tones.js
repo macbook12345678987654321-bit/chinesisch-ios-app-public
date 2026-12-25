@@ -34,10 +34,13 @@ export function Tones() {
   return html`<main><${Top} title="Üben" />
       <h2>Verstehen und sprechen</h2>
       <section class="modes">
+        <button type="button" onClick=${() => go('gespraeche')}><span><${Icon} n="talk" size=${36} /></span><b>Gespräche</b><small>Alltag zum Zuhören</small></button>
         <button type="button" onClick=${() => go('saetze-hoeren')}><span><${Icon} n="ear" size=${36} /></span><b>Sätze hören</b><small>Echte Sprecher, Alltagstempo</small></button>
         <button type="button" onClick=${() => go('dialoge')}><span><${Icon} n="talk" size=${36} /></span><b>Dialoge</b><small>Zuhören, Fragen beantworten</small></button>
-        <button type="button" onClick=${() => go('saetze-sprechen')}><span><${Icon} n="mic" size=${36} /></span><b>Sätze sprechen</b><small>Dich mit echten Stimmen vergleichen</small></button>
+        <button type="button" onClick=${() => go('saetze-sprechen')}><span><${Icon} n="mic" size=${36} /></span><b>Sätze sprechen</b><small>Dich mit dem Vorbild vergleichen</small></button>
       </section>
+      <h2>Wörter verstehen</h2>
+      <button type="button" class="tile" onClick=${() => go('bausteine')}><span><b>Wortbausteine</b><small>Woraus Wörter gebaut sind und welche zusammengehören</small></span><span class="tilezh"><${Zh}>电+脑</${Zh}></span></button>
       <h2>Töne</h2>
       <section class="modes">
         <button type="button" onClick=${() => go('toene-einzeln')}><span><${ToneMark} tone=${2} size=${44} /></span><b>Einzelne Töne</b><small>Zwei Stimmen, vier Töne</small></button>

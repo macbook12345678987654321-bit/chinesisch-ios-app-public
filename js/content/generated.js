@@ -394,7 +394,20 @@ export default {
   "子",
   "受到"
  ],
+ "mute": [
+  "ju4"
+ ],
  "parts": {
+  "你": [
+   {
+    "c": "亻",
+    "de": "Mensch"
+   },
+   {
+    "c": "尔",
+    "de": "du (alt)"
+   }
+  ],
   "好": [
    {
     "c": "女",
@@ -440,6 +453,16 @@ export default {
     "py": "shè"
    }
   ],
+  "客": [
+   {
+    "c": "宀",
+    "de": "Dach"
+   },
+   {
+    "c": "各",
+    "de": "jeder"
+   }
+  ],
   "对": [
    {
     "c": "又",
@@ -482,7 +505,7 @@ export default {
    },
    {
     "c": "天",
-    "de": "Tag; Himmel"
+    "de": "Himmel, Tag"
    }
   ],
   "请": [
@@ -497,6 +520,16 @@ export default {
     "py": "qīng"
    }
   ],
+  "见": [
+   {
+    "c": "冂",
+    "de": "Rahmen"
+   },
+   {
+    "c": "儿",
+    "de": "Beine; Kind"
+   }
+  ],
   "我": [
    {
     "c": "扌",
@@ -505,6 +538,16 @@ export default {
    {
     "c": "戈",
     "de": "Hellebarde"
+   }
+  ],
+  "是": [
+   {
+    "c": "日",
+    "de": "Sonne"
+   },
+   {
+    "c": "疋",
+    "de": "Fuß"
    }
   ],
   "叫": [
@@ -672,6 +715,30 @@ export default {
     "de": "Beine; Kind"
    }
   ],
+  "六": [
+   {
+    "c": "亠",
+    "de": "Deckel"
+   },
+   {
+    "c": "八",
+    "de": "teilen, acht"
+   }
+  ],
+  "两": [
+   {
+    "c": "一",
+    "de": "eins"
+   },
+   {
+    "c": "冂",
+    "de": "Rahmen"
+   },
+   {
+    "c": "从",
+    "de": "von, folgen"
+   }
+  ],
   "岁": [
    {
     "c": "山",
@@ -733,11 +800,11 @@ export default {
   "哥": [
    {
     "c": "可",
-    "de": "aber; wirklich (betont)"
+    "de": "können, dürfen"
    },
    {
     "c": "可",
-    "de": "aber; wirklich (betont)"
+    "de": "können, dürfen"
    }
   ],
   "姐": [
@@ -748,6 +815,7 @@ export default {
    },
    {
     "c": "且",
+    "de": "und dazu",
     "role": "laut",
     "py": "qiě"
    }
@@ -770,8 +838,19 @@ export default {
    },
    {
     "c": "未",
+    "de": "noch nicht",
     "role": "laut",
     "py": "wèi"
+   }
+  ],
+  "的": [
+   {
+    "c": "白",
+    "de": "weiß"
+   },
+   {
+    "c": "勺",
+    "de": "Löffel"
    }
   ],
   "和": [
@@ -799,14 +878,14 @@ export default {
     "py": "hài"
    }
   ],
-  "子": [
+  "这": [
    {
-    "c": "了",
-    "de": "Partikel für Veränderung oder Abschluss"
+    "c": "辶",
+    "de": "gehen, Weg"
    },
    {
-    "c": "一",
-    "de": "eins"
+    "c": "文",
+    "de": "Schrift, Text"
    }
   ],
   "生": [
@@ -817,6 +896,18 @@ export default {
    {
     "c": "土",
     "de": "Erde"
+   }
+  ],
+  "医": [
+   {
+    "c": "匸",
+    "role": "laut",
+    "py": "xì"
+   },
+   {
+    "c": "矢",
+    "de": "Pfeil",
+    "role": "sinn"
    }
   ],
   "先": [
@@ -924,16 +1015,6 @@ export default {
     "py": "nǎi"
    }
   ],
-  "米": [
-   {
-    "c": "丷",
-    "de": "zwei Striche"
-   },
-   {
-    "c": "木",
-    "de": "Baum, Holz"
-   }
-  ],
   "条": [
    {
     "c": "夂",
@@ -942,6 +1023,16 @@ export default {
    {
     "c": "木",
     "de": "Baum, Holz"
+   }
+  ],
+  "包": [
+   {
+    "c": "勹",
+    "de": "umwickeln"
+   },
+   {
+    "c": "巳",
+    "de": "Schlange"
    }
   ],
   "饺": [
@@ -967,6 +1058,17 @@ export default {
     "de": "Vogel"
    }
   ],
+  "蛋": [
+   {
+    "c": "疋",
+    "de": "Fuß"
+   },
+   {
+    "c": "虫",
+    "de": "Insekt",
+    "role": "sinn"
+   }
+  ],
   "果": [
    {
     "c": "田",
@@ -985,6 +1087,7 @@ export default {
    },
    {
     "c": "平",
+    "de": "eben, gewöhnlich",
     "role": "laut",
     "py": "píng"
    }
@@ -1004,6 +1107,7 @@ export default {
   "想": [
    {
     "c": "相",
+    "de": "Aussehen, Bild (xiàng); gegenseitig (xiāng)",
     "role": "laut",
     "py": "xiāng"
    },
@@ -1011,6 +1115,16 @@ export default {
     "c": "心",
     "de": "Herz",
     "role": "sinn"
+   }
+  ],
+  "喜": [
+   {
+    "c": "壴",
+    "de": "Trommel"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
    }
   ],
   "欢": [
@@ -1040,6 +1154,7 @@ export default {
   "都": [
    {
     "c": "者",
+    "de": "jemand, der …; das, was",
     "role": "laut",
     "py": "zhě"
    },
@@ -1047,6 +1162,26 @@ export default {
     "c": "阝",
     "de": "Hügel, Ort",
     "role": "sinn"
+   }
+  ],
+  "真": [
+   {
+    "c": "直",
+    "de": "gerade, direkt"
+   },
+   {
+    "c": "几",
+    "de": "einige; fast"
+   }
+  ],
+  "做": [
+   {
+    "c": "亻",
+    "de": "Mensch"
+   },
+   {
+    "c": "故",
+    "de": "alt, früher; Grund"
    }
   ],
   "点": [
@@ -1095,16 +1230,6 @@ export default {
     "c": "戋",
     "role": "laut",
     "py": "jiān"
-   }
-  ],
-  "元": [
-   {
-    "c": "二",
-    "de": "zwei"
-   },
-   {
-    "c": "儿",
-    "de": "Beine; Kind"
    }
   ],
   "块": [
@@ -1157,6 +1282,16 @@ export default {
     "de": "noch (mehr)"
    }
   ],
+  "宜": [
+   {
+    "c": "宀",
+    "de": "Dach"
+   },
+   {
+    "c": "且",
+    "de": "und dazu"
+   }
+  ],
   "店": [
    {
     "c": "广",
@@ -1181,14 +1316,28 @@ export default {
     "py": "zhào"
    }
   ],
-  "东": [
+  "市": [
    {
-    "c": "七",
-    "de": "sieben"
+    "c": "亠",
+    "de": "Deckel"
    },
    {
-    "c": "小",
-    "de": "klein"
+    "c": "巾",
+    "de": "Tuch"
+   }
+  ],
+  "服": [
+   {
+    "c": "月",
+    "de": "Mond; Körper"
+   },
+   {
+    "c": "卩",
+    "de": "kniender Mensch"
+   },
+   {
+    "c": "又",
+    "de": "rechte Hand"
    }
   ],
   "件": [
@@ -1226,6 +1375,16 @@ export default {
     "py": "yáng"
    }
   ],
+  "它": [
+   {
+    "c": "宀",
+    "de": "Dach"
+   },
+   {
+    "c": "匕",
+    "de": "Löffel"
+   }
+  ],
   "本": [
    {
     "c": "木",
@@ -1244,7 +1403,7 @@ export default {
    },
    {
     "c": "不",
-    "de": "nicht, nein",
+    "de": "nicht",
     "role": "laut",
     "py": "bù"
    }
@@ -1257,6 +1416,7 @@ export default {
    },
    {
     "c": "奇",
+    "de": "seltsam, wunderbar",
     "role": "laut",
     "py": "qí"
    }
@@ -1426,6 +1586,16 @@ export default {
     "de": "zehn"
    }
   ],
+  "晚": [
+   {
+    "c": "日",
+    "de": "Sonne"
+   },
+   {
+    "c": "免",
+    "de": "vermeiden"
+   }
+  ],
   "天": [
    {
     "c": "一",
@@ -1458,14 +1628,14 @@ export default {
     "py": "zhà"
    }
   ],
-  "日": [
+  "去": [
    {
-    "c": "口",
-    "de": "Mund"
+    "c": "土",
+    "de": "Erde"
    },
    {
-    "c": "一",
-    "de": "eins"
+    "c": "厶",
+    "de": "für sich"
    }
   ],
   "号": [
@@ -1496,6 +1666,7 @@ export default {
   "期": [
    {
     "c": "其",
+    "de": "sein, das betreffende",
     "role": "laut",
     "py": "qí"
    },
@@ -1503,6 +1674,16 @@ export default {
     "c": "月",
     "de": "Mond; Körper",
     "role": "sinn"
+   }
+  ],
+  "第": [
+   {
+    "c": "⺮",
+    "de": "Bambus"
+   },
+   {
+    "c": "弟",
+    "de": "kleiner Bruder"
    }
   ],
   "床": [
@@ -1513,6 +1694,16 @@ export default {
    {
     "c": "木",
     "de": "Baum, Holz"
+   }
+  ],
+  "公": [
+   {
+    "c": "八",
+    "de": "teilen, acht"
+   },
+   {
+    "c": "厶",
+    "de": "für sich"
    }
   ],
   "班": [
@@ -1527,6 +1718,16 @@ export default {
    {
     "c": "王",
     "de": "Jade, König"
+   }
+  ],
+  "忙": [
+   {
+    "c": "忄",
+    "de": "Herz, Gefühl"
+   },
+   {
+    "c": "亡",
+    "de": "verlieren"
    }
   ],
   "回": [
@@ -1607,6 +1808,7 @@ export default {
    },
    {
     "c": "果",
+    "de": "Frucht, Ergebnis",
     "role": "laut",
     "py": "guǒ"
    }
@@ -1627,7 +1829,7 @@ export default {
   "题": [
    {
     "c": "是",
-    "de": "sein (bin, bist, ist …)",
+    "de": "sein",
     "role": "laut",
     "py": "shì"
    },
@@ -1681,6 +1883,16 @@ export default {
     "py": "wú"
    }
   ],
+  "写": [
+   {
+    "c": "冖",
+    "de": "Decke"
+   },
+   {
+    "c": "与",
+    "de": "und, mit"
+   }
+  ],
   "读": [
    {
     "c": "讠",
@@ -1711,34 +1923,57 @@ export default {
     "de": "Wolke"
    }
   ],
+  "来": [
+   {
+    "c": "未",
+    "de": "noch nicht"
+   },
+   {
+    "c": "丷",
+    "de": "zwei Striche"
+   }
+  ],
+  "到": [
+   {
+    "c": "至",
+    "de": "ankommen",
+    "role": "sinn"
+   },
+   {
+    "c": "刂",
+    "de": "Messer",
+    "role": "laut",
+    "py": "dāo"
+   }
+  ],
   "坐": [
    {
     "c": "从",
-    "de": "von, ab"
+    "de": "von, folgen"
    },
    {
     "c": "土",
     "de": "Erde"
    }
   ],
-  "车": [
+  "开": [
    {
-    "c": "七",
-    "de": "sieben"
+    "c": "一",
+    "de": "eins"
    },
    {
-    "c": "十",
-    "de": "zehn"
+    "c": "廾",
+    "de": "zwei Hände"
    }
   ],
-  "火": [
+  "租": [
    {
-    "c": "丷",
-    "de": "zwei Striche"
+    "c": "禾",
+    "de": "Getreide"
    },
    {
-    "c": "人",
-    "de": "Mensch"
+    "c": "且",
+    "de": "und dazu"
    }
   ],
   "机": [
@@ -1748,7 +1983,7 @@ export default {
    },
    {
     "c": "几",
-    "de": "wie viele (bis etwa 10)"
+    "de": "einige; fast"
    }
   ],
   "房": [
@@ -1759,8 +1994,19 @@ export default {
    },
    {
     "c": "方",
+    "de": "Seite, Richtung; viereckig",
     "role": "laut",
     "py": "fāng"
+   }
+  ],
+  "住": [
+   {
+    "c": "亻",
+    "de": "Mensch"
+   },
+   {
+    "c": "主",
+    "de": "Haupt-, Herr"
    }
   ],
   "看": [
@@ -1771,6 +2017,18 @@ export default {
    {
     "c": "目",
     "de": "Auge"
+   }
+  ],
+  "影": [
+   {
+    "c": "景",
+    "role": "laut",
+    "py": "jǐng"
+   },
+   {
+    "c": "彡",
+    "de": "Haare, Streifen",
+    "role": "sinn"
    }
   ],
   "院": [
@@ -1807,6 +2065,7 @@ export default {
    },
    {
     "c": "丁",
+    "de": "Nagel",
     "role": "laut",
     "py": "dīng"
    }
@@ -1831,6 +2090,7 @@ export default {
    },
    {
     "c": "合",
+    "de": "zusammenpassen",
     "role": "laut",
     "py": "hé"
    }
@@ -1863,6 +2123,7 @@ export default {
   "歌": [
    {
     "c": "哥",
+    "de": "großer Bruder",
     "role": "laut",
     "py": "gē"
    },
@@ -1940,7 +2201,21 @@ export default {
    },
    {
     "c": "不",
-    "de": "nicht, nein"
+    "de": "nicht"
+   }
+  ],
+  "得": [
+   {
+    "c": "彳",
+    "de": "Schritt"
+   },
+   {
+    "c": "旦",
+    "de": "Morgen"
+   },
+   {
+    "c": "寸",
+    "de": "Daumenbreite"
    }
   ],
   "漂": [
@@ -1978,9 +2253,23 @@ export default {
     "de": "Hellebarde"
    }
   ],
+  "可": [
+   {
+    "c": "丁",
+    "de": "Nagel",
+    "role": "sinn"
+   },
+   {
+    "c": "口",
+    "de": "Mund",
+    "role": "laut",
+    "py": "kǒu"
+   }
+  ],
   "知": [
    {
     "c": "矢",
+    "de": "Pfeil",
     "role": "laut",
     "py": "shǐ"
    },
@@ -2023,7 +2312,7 @@ export default {
    },
    {
     "c": "只",
-    "de": "Zählwort für Tiere",
+    "de": "nur (zhǐ); Zählwort (zhī)",
     "role": "laut",
     "py": "zhī"
    }
@@ -2048,6 +2337,17 @@ export default {
     "c": "巴",
     "role": "laut",
     "py": "bā"
+   }
+  ],
+  "爷": [
+   {
+    "c": "父",
+    "de": "Vater",
+    "role": "sinn"
+   },
+   {
+    "c": "卩",
+    "de": "kniender Mensch"
    }
   ],
   "丈": [
@@ -2181,11 +2481,41 @@ export default {
   "表": [
    {
     "c": "毛",
-    "de": "Fell, Haar; Zehntel-Yuan (gesprochen)"
+    "de": "Haar, Feder"
    },
    {
     "c": "衣",
     "de": "Kleidung"
+   }
+  ],
+  "花": [
+   {
+    "c": "艹",
+    "de": "Gras, Pflanze"
+   },
+   {
+    "c": "化",
+    "de": "verwandeln"
+   }
+  ],
+  "比": [
+   {
+    "c": "匕",
+    "de": "Löffel"
+   },
+   {
+    "c": "匕",
+    "de": "Löffel"
+   }
+  ],
+  "最": [
+   {
+    "c": "日",
+    "de": "Sonne"
+   },
+   {
+    "c": "取",
+    "de": "nehmen"
    }
   ],
   "咖": [
@@ -2209,8 +2539,19 @@ export default {
    },
    {
     "c": "非",
+    "de": "nicht",
     "role": "laut",
     "py": "fēi"
+   }
+  ],
+  "馆": [
+   {
+    "c": "饣",
+    "de": "Essen"
+   },
+   {
+    "c": "官",
+    "de": "Beamter"
    }
   ],
   "酒": [
@@ -2223,9 +2564,20 @@ export default {
     "de": "Krug"
    }
   ],
+  "错": [
+   {
+    "c": "钅",
+    "de": "Metall"
+   },
+   {
+    "c": "昔",
+    "de": "früher"
+   }
+  ],
   "拿": [
    {
     "c": "合",
+    "de": "zusammenpassen",
     "role": "laut",
     "py": "hé"
    },
@@ -2242,7 +2594,7 @@ export default {
    },
    {
     "c": "关",
-    "de": "schließen, ausschalten"
+    "de": "schließen; betreffen"
    }
   ],
   "跟": [
@@ -2265,6 +2617,7 @@ export default {
    },
    {
     "c": "各",
+    "de": "jeder",
     "role": "laut",
     "py": "gè"
    }
@@ -2300,6 +2653,7 @@ export default {
    },
    {
     "c": "方",
+    "de": "Seite, Richtung; viereckig",
     "role": "laut",
     "py": "fāng"
    }
@@ -2414,6 +2768,16 @@ export default {
     "py": "xiān"
    }
   ],
+  "笔": [
+   {
+    "c": "⺮",
+    "de": "Bambus"
+   },
+   {
+    "c": "毛",
+    "de": "Haar, Feder"
+   }
+  ],
   "进": [
    {
     "c": "辶",
@@ -2494,8 +2858,21 @@ export default {
    },
    {
     "c": "求",
+    "de": "bitten, verlangen",
     "role": "laut",
     "py": "qiú"
+   }
+  ],
+  "篮": [
+   {
+    "c": "⺮",
+    "de": "Bambus",
+    "role": "sinn"
+   },
+   {
+    "c": "监",
+    "role": "laut",
+    "py": "jiān"
    }
   ],
   "踢": [
@@ -2506,6 +2883,7 @@ export default {
    },
    {
     "c": "易",
+    "de": "leicht, einfach",
     "role": "laut",
     "py": "yì"
    }
@@ -2555,6 +2933,7 @@ export default {
    },
    {
     "c": "至",
+    "de": "ankommen",
     "role": "laut",
     "py": "zhì"
    }
@@ -2579,6 +2958,7 @@ export default {
    },
    {
     "c": "司",
+    "de": "leiten, verwalten",
     "role": "laut",
     "py": "sī"
    }
@@ -2643,6 +3023,7 @@ export default {
   "忘": [
    {
     "c": "亡",
+    "de": "verlieren",
     "role": "laut",
     "py": "wáng"
    },
@@ -2682,7 +3063,7 @@ export default {
    },
    {
     "c": "本",
-    "de": "Zählwort für Bücher"
+    "de": "Wurzel, Heft"
    }
   ],
   "疼": [
@@ -2693,6 +3074,7 @@ export default {
    },
    {
     "c": "冬",
+    "de": "Winter",
     "role": "laut",
     "py": "dōng"
    }
@@ -2709,6 +3091,16 @@ export default {
     "py": "yuē"
    }
   ],
+  "累": [
+   {
+    "c": "田",
+    "de": "Feld"
+   },
+   {
+    "c": "糸",
+    "de": "Seide"
+   }
+  ],
   "坏": [
    {
     "c": "土",
@@ -2717,9 +3109,31 @@ export default {
    },
    {
     "c": "不",
-    "de": "nicht, nein",
+    "de": "nicht",
     "role": "laut",
     "py": "bù"
+   }
+  ],
+  "就": [
+   {
+    "c": "京",
+    "role": "laut",
+    "py": "jīng"
+   },
+   {
+    "c": "尤",
+    "de": "besonders",
+    "role": "sinn"
+   }
+  ],
+  "别": [
+   {
+    "c": "另",
+    "de": "anderer"
+   },
+   {
+    "c": "刂",
+    "de": "Messer"
    }
   ],
   "让": [
@@ -2730,7 +3144,7 @@ export default {
    },
    {
     "c": "上",
-    "de": "oben, auf",
+    "de": "oben; hinaufgehen",
     "role": "laut",
     "py": "shàng"
    }
@@ -2753,6 +3167,34 @@ export default {
    {
     "c": "斤",
     "de": "Axt"
+   }
+  ],
+  "周": [
+   {
+    "c": "冂",
+    "de": "Rahmen"
+   },
+   {
+    "c": "土",
+    "de": "Erde"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
+   }
+  ],
+  "望": [
+   {
+    "c": "亡",
+    "de": "verlieren"
+   },
+   {
+    "c": "月",
+    "de": "Mond; Körper"
+   },
+   {
+    "c": "王",
+    "de": "Jade, König"
    }
   ],
   "告": [
@@ -2780,6 +3222,7 @@ export default {
   "意": [
    {
     "c": "音",
+    "de": "Klang",
     "role": "laut",
     "py": "yīn"
    },
@@ -2821,6 +3264,16 @@ export default {
     "de": "Mond; Körper"
    }
   ],
+  "虽": [
+   {
+    "c": "口",
+    "de": "Mund"
+   },
+   {
+    "c": "虫",
+    "de": "Insekt"
+   }
+  ],
   "然": [
    {
     "c": "肰",
@@ -2840,8 +3293,19 @@ export default {
    },
    {
     "c": "旦",
+    "de": "Morgen",
     "role": "laut",
     "py": "dàn"
+   }
+  ],
+  "帮": [
+   {
+    "c": "邦",
+    "de": "Staat"
+   },
+   {
+    "c": "巾",
+    "de": "Tuch"
    }
   ],
   "着": [
@@ -2862,6 +3326,7 @@ export default {
    },
    {
     "c": "阿",
+    "de": "Vorsilbe für Verwandte",
     "role": "laut",
     "py": "ā"
    }
@@ -2874,7 +3339,7 @@ export default {
    },
    {
     "c": "可",
-    "de": "aber; wirklich (betont)",
+    "de": "können, dürfen",
     "role": "laut",
     "py": "kě"
    }
@@ -2894,7 +3359,7 @@ export default {
   "叔": [
    {
     "c": "上",
-    "de": "oben, auf"
+    "de": "oben; hinaufgehen"
    },
    {
     "c": "小",
@@ -2930,6 +3395,31 @@ export default {
     "py": "gǔ"
    }
   ],
+  "矮": [
+   {
+    "c": "矢",
+    "de": "Pfeil",
+    "role": "sinn"
+   },
+   {
+    "c": "委",
+    "role": "laut",
+    "py": "wěi"
+   }
+  ],
+  "胖": [
+   {
+    "c": "⺼",
+    "de": "Fleisch, Körper",
+    "role": "sinn"
+   },
+   {
+    "c": "半",
+    "de": "halb",
+    "role": "laut",
+    "py": "bàn"
+   }
+  ],
   "瘦": [
    {
     "c": "疒",
@@ -2959,10 +3449,22 @@ export default {
     "py": "gōng"
    }
   ],
+  "脸": [
+   {
+    "c": "⺼",
+    "de": "Fleisch, Körper",
+    "role": "sinn"
+   },
+   {
+    "c": "佥",
+    "role": "laut",
+    "py": "qiān"
+   }
+  ],
   "朵": [
    {
     "c": "几",
-    "de": "wie viele (bis etwa 10)"
+    "de": "einige; fast"
    },
    {
     "c": "木",
@@ -2979,6 +3481,40 @@ export default {
     "c": "觜",
     "role": "laut",
     "py": "zī"
+   }
+  ],
+  "脚": [
+   {
+    "c": "⺼",
+    "de": "Fleisch, Körper",
+    "role": "sinn"
+   },
+   {
+    "c": "却",
+    "role": "laut",
+    "py": "què"
+   }
+  ],
+  "腿": [
+   {
+    "c": "⺼",
+    "de": "Fleisch, Körper"
+   },
+   {
+    "c": "退",
+    "de": "zurückweichen"
+   }
+  ],
+  "短": [
+   {
+    "c": "矢",
+    "de": "Pfeil",
+    "role": "sinn"
+   },
+   {
+    "c": "豆",
+    "role": "laut",
+    "py": "dòu"
    }
   ],
   "难": [
@@ -3036,6 +3572,7 @@ export default {
    },
    {
     "c": "彡",
+    "de": "Haare, Streifen",
     "role": "laut",
     "py": "shān"
    }
@@ -3050,6 +3587,18 @@ export default {
     "c": "君",
     "role": "laut",
     "py": "jūn"
+   }
+  ],
+  "鞋": [
+   {
+    "c": "革",
+    "de": "Leder",
+    "role": "sinn"
+   },
+   {
+    "c": "圭",
+    "role": "laut",
+    "py": "guī"
    }
   ],
   "双": [
@@ -3070,7 +3619,7 @@ export default {
    },
    {
     "c": "长",
-    "de": "lang",
+    "de": "lang (cháng); wachsen, Leiter (zhǎng)",
     "role": "laut",
     "py": "zhǎng"
    }
@@ -3125,6 +3674,54 @@ export default {
     "py": "tíng"
    }
   ],
+  "筷": [
+   {
+    "c": "⺮",
+    "de": "Bambus",
+    "role": "sinn"
+   },
+   {
+    "c": "快",
+    "de": "schnell",
+    "role": "laut",
+    "py": "kuài"
+   }
+  ],
+  "盘": [
+   {
+    "c": "舟",
+    "de": "Boot"
+   },
+   {
+    "c": "皿",
+    "de": "Schale",
+    "role": "sinn"
+   }
+  ],
+  "碗": [
+   {
+    "c": "石",
+    "de": "Stein",
+    "role": "sinn"
+   },
+   {
+    "c": "宛",
+    "role": "laut",
+    "py": "wǎn"
+   }
+  ],
+  "瓶": [
+   {
+    "c": "并",
+    "role": "laut",
+    "py": "bìng"
+   },
+   {
+    "c": "瓦",
+    "de": "Ziegel",
+    "role": "sinn"
+   }
+  ],
   "饱": [
    {
     "c": "饣",
@@ -3158,6 +3755,16 @@ export default {
     "c": "曷",
     "role": "laut",
     "py": "hé"
+   }
+  ],
+  "甜": [
+   {
+    "c": "舌",
+    "de": "Zunge"
+   },
+   {
+    "c": "甘",
+    "de": "süß"
    }
   ],
   "糖": [
@@ -3324,6 +3931,19 @@ export default {
     "de": "Schöpfkelle"
    }
   ],
+  "矿": [
+   {
+    "c": "石",
+    "de": "Stein",
+    "role": "sinn"
+   },
+   {
+    "c": "广",
+    "de": "weites Dach",
+    "role": "laut",
+    "py": "guǎng"
+   }
+  ],
   "泉": [
    {
     "c": "白",
@@ -3334,6 +3954,20 @@ export default {
     "de": "Wasser"
    }
   ],
+  "共": [
+   {
+    "c": "廾",
+    "de": "zwei Hände"
+   },
+   {
+    "c": "一",
+    "de": "eins"
+   },
+   {
+    "c": "八",
+    "de": "teilen, acht"
+   }
+  ],
   "斤": [
    {
     "c": "厂",
@@ -3341,7 +3975,7 @@ export default {
    },
    {
     "c": "下",
-    "de": "unten, unter"
+    "de": "unten; hinuntergehen"
    }
   ],
   "加": [
@@ -3354,6 +3988,26 @@ export default {
     "de": "Mund"
    }
   ],
+  "屋": [
+   {
+    "c": "尸",
+    "de": "Körper"
+   },
+   {
+    "c": "至",
+    "de": "ankommen"
+   }
+  ],
+  "层": [
+   {
+    "c": "尸",
+    "de": "Körper"
+   },
+   {
+    "c": "云",
+    "de": "Wolke"
+   }
+  ],
   "梯": [
    {
     "c": "木",
@@ -3362,8 +4016,22 @@ export default {
    },
    {
     "c": "弟",
+    "de": "kleiner Bruder",
     "role": "laut",
     "py": "dì"
+   }
+  ],
+  "箱": [
+   {
+    "c": "⺮",
+    "de": "Bambus",
+    "role": "sinn"
+   },
+   {
+    "c": "相",
+    "de": "Aussehen, Bild (xiàng); gegenseitig (xiāng)",
+    "role": "laut",
+    "py": "xiāng"
    }
   ],
   "沙": [
@@ -3413,6 +4081,7 @@ export default {
    },
    {
     "c": "丁",
+    "de": "Nagel",
     "role": "laut",
     "py": "dīng"
    }
@@ -3425,6 +4094,7 @@ export default {
    },
    {
     "c": "般",
+    "de": "Art, wie",
     "role": "laut",
     "py": "bān"
    }
@@ -3447,7 +4117,7 @@ export default {
    },
    {
     "c": "不",
-    "de": "nicht, nein",
+    "de": "nicht",
     "role": "laut",
     "py": "bù"
    }
@@ -3464,16 +4134,6 @@ export default {
     "py": "jìng"
    }
   ],
-  "干": [
-   {
-    "c": "一",
-    "de": "eins"
-   },
-   {
-    "c": "十",
-    "de": "zehn"
-   }
-  ],
   "净": [
    {
     "c": "冫",
@@ -3484,6 +4144,32 @@ export default {
     "c": "争",
     "role": "laut",
     "py": "zhēng"
+   }
+  ],
+  "脏": [
+   {
+    "c": "⺼",
+    "de": "Fleisch, Körper",
+    "role": "sinn"
+   },
+   {
+    "c": "庄",
+    "role": "laut",
+    "py": "zhuāng"
+   }
+  ],
+  "刷": [
+   {
+    "c": "尸",
+    "de": "Körper"
+   },
+   {
+    "c": "巾",
+    "de": "Tuch"
+   },
+   {
+    "c": "刂",
+    "de": "Messer"
    }
   ],
   "澡": [
@@ -3501,6 +4187,7 @@ export default {
   "放": [
    {
     "c": "方",
+    "de": "Seite, Richtung; viereckig",
     "role": "laut",
     "py": "fāng"
    },
@@ -3508,6 +4195,16 @@ export default {
     "c": "攵",
     "de": "schlagen",
     "role": "sinn"
+   }
+  ],
+  "丢": [
+   {
+    "c": "王",
+    "de": "Jade, König"
+   },
+   {
+    "c": "厶",
+    "de": "für sich"
    }
   ],
   "收": [
@@ -3543,8 +4240,19 @@ export default {
    },
    {
     "c": "成",
+    "de": "werden, vollenden",
     "role": "laut",
     "py": "chéng"
+   }
+  ],
+  "图": [
+   {
+    "c": "囗",
+    "de": "Umrandung"
+   },
+   {
+    "c": "冬",
+    "de": "Winter"
    }
   ],
   "附": [
@@ -3562,7 +4270,7 @@ export default {
   "街": [
    {
     "c": "行",
-    "de": "in Ordnung; geht",
+    "de": "gehen (xíng); Geschäft, Reihe (háng)",
     "role": "sinn"
    },
    {
@@ -3583,6 +4291,16 @@ export default {
     "py": "gěn"
    }
   ],
+  "宾": [
+   {
+    "c": "宀",
+    "de": "Dach"
+   },
+   {
+    "c": "兵",
+    "de": "Soldat"
+   }
+  ],
   "河": [
    {
     "c": "氵",
@@ -3591,7 +4309,7 @@ export default {
    },
    {
     "c": "可",
-    "de": "aber; wirklich (betont)",
+    "de": "können, dürfen",
     "role": "laut",
     "py": "kě"
    }
@@ -3604,7 +4322,7 @@ export default {
    },
    {
     "c": "每",
-    "de": "jeder, jede, jedes",
+    "de": "jeder",
     "role": "laut",
     "py": "měi"
    }
@@ -3617,6 +4335,21 @@ export default {
    {
     "c": "气",
     "de": "Luft, Dampf"
+   }
+  ],
+  "船": [
+   {
+    "c": "舟",
+    "de": "Boot",
+    "role": "sinn"
+   },
+   {
+    "c": "几",
+    "de": "einige; fast"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
    }
   ],
   "辆": [
@@ -3637,8 +4370,19 @@ export default {
    },
    {
     "c": "奇",
+    "de": "seltsam, wunderbar",
     "role": "laut",
     "py": "qí"
+   }
+  ],
+  "全": [
+   {
+    "c": "入",
+    "de": "eintreten"
+   },
+   {
+    "c": "玉",
+    "de": "Jade"
    }
   ],
   "迟": [
@@ -3649,6 +4393,7 @@ export default {
    },
    {
     "c": "尺",
+    "de": "Fuß (Längenmaß)",
     "role": "laut",
     "py": "chǐ"
    }
@@ -3721,6 +4466,26 @@ export default {
     "de": "weiß",
     "role": "laut",
     "py": "bái"
+   }
+  ],
+  "算": [
+   {
+    "c": "⺮",
+    "de": "Bambus"
+   },
+   {
+    "c": "具",
+    "de": "Gerät"
+   }
+  ],
+  "定": [
+   {
+    "c": "宀",
+    "de": "Dach"
+   },
+   {
+    "c": "疋",
+    "de": "Fuß"
    }
   ],
   "特": [
@@ -3804,6 +4569,36 @@ export default {
     "py": "jīng"
    }
   ],
+  "变": [
+   {
+    "c": "亦",
+    "de": "auch"
+   },
+   {
+    "c": "又",
+    "de": "rechte Hand"
+   }
+  ],
+  "化": [
+   {
+    "c": "亻",
+    "de": "Mensch"
+   },
+   {
+    "c": "匕",
+    "de": "Löffel"
+   }
+  ],
+  "成": [
+   {
+    "c": "丁",
+    "de": "Nagel"
+   },
+   {
+    "c": "戈",
+    "de": "Hellebarde"
+   }
+  ],
   "越": [
    {
     "c": "走",
@@ -3837,7 +4632,7 @@ export default {
    },
    {
     "c": "对",
-    "de": "richtig; gegenüber, für",
+    "de": "richtig; gegenüber",
     "role": "laut",
     "py": "duì"
    }
@@ -3845,7 +4640,7 @@ export default {
   "熊": [
    {
     "c": "能",
-    "de": "können (imstande sein)"
+    "de": "können, fähig"
    },
    {
     "c": "灬",
@@ -3878,6 +4673,32 @@ export default {
     "py": "bái"
    }
   ],
+  "害": [
+   {
+    "c": "宀",
+    "de": "Dach"
+   },
+   {
+    "c": "丰",
+    "de": "üppig"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
+   }
+  ],
+  "爬": [
+   {
+    "c": "爪",
+    "de": "Klaue",
+    "role": "sinn"
+   },
+   {
+    "c": "巴",
+    "role": "laut",
+    "py": "bā"
+   }
+  ],
   "聪": [
    {
     "c": "耳",
@@ -3898,7 +4719,17 @@ export default {
    },
    {
     "c": "可",
-    "de": "aber; wirklich (betont)"
+    "de": "können, dürfen"
+   }
+  ],
+  "怪": [
+   {
+    "c": "忄",
+    "de": "Herz, Gefühl"
+   },
+   {
+    "c": "圣",
+    "de": "heilig"
    }
   ],
   "刚": [
@@ -3911,16 +4742,6 @@ export default {
     "c": "刂",
     "de": "Messer",
     "role": "sinn"
-   }
-  ],
-  "平": [
-   {
-    "c": "干",
-    "de": "tun, machen"
-   },
-   {
-    "c": "丷",
-    "de": "zwei Striche"
    }
   ],
   "末": [
@@ -3991,6 +4812,20 @@ export default {
     "role": "sinn"
    }
   ],
+  "育": [
+   {
+    "c": "亠",
+    "de": "Deckel"
+   },
+   {
+    "c": "厶",
+    "de": "für sich"
+   },
+   {
+    "c": "⺼",
+    "de": "Fleisch, Körper"
+   }
+  ],
   "历": [
    {
     "c": "厂",
@@ -4001,6 +4836,16 @@ export default {
     "de": "Kraft",
     "role": "laut",
     "py": "lì"
+   }
+  ],
+  "绩": [
+   {
+    "c": "纟",
+    "de": "Seide"
+   },
+   {
+    "c": "责",
+    "de": "Verantwortung"
    }
   ],
   "努": [
@@ -4015,6 +4860,16 @@ export default {
     "role": "sinn"
    }
   ],
+  "典": [
+   {
+    "c": "曲",
+    "de": "krumm, Melodie"
+   },
+   {
+    "c": "八",
+    "de": "teilen, acht"
+   }
+  ],
   "铅": [
    {
     "c": "钅",
@@ -4023,7 +4878,7 @@ export default {
    },
    {
     "c": "几",
-    "de": "wie viele (bis etwa 10)",
+    "de": "einige; fast",
     "role": "laut",
     "py": "jǐ"
    },
@@ -4042,6 +4897,16 @@ export default {
     "c": "氏",
     "role": "laut",
     "py": "shì"
+   }
+  ],
+  "句": [
+   {
+    "c": "勹",
+    "de": "umwickeln"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
    }
   ],
   "复": [
@@ -4070,6 +4935,26 @@ export default {
     "py": "jiǎn"
    }
   ],
+  "查": [
+   {
+    "c": "木",
+    "de": "Baum, Holz"
+   },
+   {
+    "c": "旦",
+    "de": "Morgen"
+   }
+  ],
+  "答": [
+   {
+    "c": "⺮",
+    "de": "Bambus"
+   },
+   {
+    "c": "合",
+    "de": "zusammenpassen"
+   }
+  ],
   "清": [
    {
     "c": "氵",
@@ -4080,6 +4965,54 @@ export default {
     "c": "青",
     "role": "laut",
     "py": "qīng"
+   }
+  ],
+  "楚": [
+   {
+    "c": "林",
+    "de": "Wald"
+   },
+   {
+    "c": "疋",
+    "de": "Fuß"
+   }
+  ],
+  "容": [
+   {
+    "c": "宀",
+    "de": "Dach",
+    "role": "sinn"
+   },
+   {
+    "c": "谷",
+    "de": "Tal"
+   }
+  ],
+  "简": [
+   {
+    "c": "⺮",
+    "de": "Bambus",
+    "role": "sinn"
+   },
+   {
+    "c": "间",
+    "de": "Zwischenraum, Zimmer",
+    "role": "laut",
+    "py": "jiān"
+   }
+  ],
+  "言": [
+   {
+    "c": "亠",
+    "de": "Deckel"
+   },
+   {
+    "c": "二",
+    "de": "zwei"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
    }
   ],
   "讲": [
@@ -4161,9 +5094,19 @@ export default {
    },
    {
     "c": "是",
-    "de": "sein (bin, bist, ist …)",
+    "de": "sein",
     "role": "laut",
     "py": "shì"
+   }
+  ],
+  "须": [
+   {
+    "c": "彡",
+    "de": "Haare, Streifen"
+   },
+   {
+    "c": "页",
+    "de": "Kopf, Seite"
    }
   ],
   "理": [
@@ -4189,6 +5132,22 @@ export default {
     "c": "义",
     "role": "laut",
     "py": "yì"
+   }
+  ],
+  "参": [
+   {
+    "c": "厶",
+    "de": "für sich"
+   },
+   {
+    "c": "大",
+    "de": "groß"
+   },
+   {
+    "c": "彡",
+    "de": "Haare, Streifen",
+    "role": "laut",
+    "py": "shān"
    }
   ],
   "结": [
@@ -4223,6 +5182,16 @@ export default {
     "de": "innen, in"
    }
   ],
+  "需": [
+   {
+    "c": "雨",
+    "de": "Regen"
+   },
+   {
+    "c": "而",
+    "de": "und, aber"
+   }
+  ],
   "该": [
    {
     "c": "讠",
@@ -4238,6 +5207,7 @@ export default {
   "助": [
    {
     "c": "且",
+    "de": "und dazu",
     "role": "laut",
     "py": "qiě"
    },
@@ -4269,6 +5239,19 @@ export default {
     "de": "Sprache"
    }
   ],
+  "码": [
+   {
+    "c": "石",
+    "de": "Stein",
+    "role": "sinn"
+   },
+   {
+    "c": "马",
+    "de": "Pferd",
+    "role": "laut",
+    "py": "mǎ"
+   }
+  ],
   "注": [
    {
     "c": "氵",
@@ -4277,6 +5260,7 @@ export default {
    },
    {
     "c": "主",
+    "de": "Haupt-, Herr",
     "role": "laut",
     "py": "zhǔ"
    }
@@ -4292,6 +5276,20 @@ export default {
     "c": "耳",
     "de": "Ohr",
     "role": "sinn"
+   }
+  ],
+  "报": [
+   {
+    "c": "扌",
+    "de": "Hand"
+   },
+   {
+    "c": "卩",
+    "de": "kniender Mensch"
+   },
+   {
+    "c": "又",
+    "de": "rechte Hand"
    }
   ],
   "冒": [
@@ -4327,6 +5325,16 @@ export default {
     "c": "佥",
     "role": "laut",
     "py": "qiān"
+   }
+  ],
+  "健": [
+   {
+    "c": "亻",
+    "de": "Mensch"
+   },
+   {
+    "c": "建",
+    "de": "bauen"
    }
   ],
   "锻": [
@@ -4374,6 +5382,7 @@ export default {
    },
    {
     "c": "旦",
+    "de": "Morgen",
     "role": "laut",
     "py": "dàn"
    }
@@ -4454,18 +5463,9 @@ export default {
    },
    {
     "c": "冬",
+    "de": "Winter",
     "role": "laut",
     "py": "dōng"
-   }
-  ],
-  "目": [
-   {
-    "c": "口",
-    "de": "Mund"
-   },
-   {
-    "c": "二",
-    "de": "zwei"
    }
   ],
   "演": [
@@ -4501,6 +5501,7 @@ export default {
    },
    {
     "c": "取",
+    "de": "nehmen",
     "role": "laut",
     "py": "qǔ"
    }
@@ -4523,8 +5524,23 @@ export default {
    },
    {
     "c": "介",
+    "de": "dazwischen",
     "role": "laut",
     "py": "jiè"
+   }
+  ],
+  "哭": [
+   {
+    "c": "口",
+    "de": "Mund"
+   },
+   {
+    "c": "口",
+    "de": "Mund"
+   },
+   {
+    "c": "犬",
+    "de": "Hund"
    }
   ],
   "满": [
@@ -4566,6 +5582,30 @@ export default {
     "py": "guàn"
    }
   ],
+  "突": [
+   {
+    "c": "穴",
+    "de": "Höhle"
+   },
+   {
+    "c": "犬",
+    "de": "Hund"
+   }
+  ],
+  "其": [
+   {
+    "c": "甘",
+    "de": "süß"
+   },
+   {
+    "c": "一",
+    "de": "eins"
+   },
+   {
+    "c": "八",
+    "de": "teilen, acht"
+   }
+  ],
   "实": [
    {
     "c": "宀",
@@ -4573,7 +5613,7 @@ export default {
    },
    {
     "c": "头",
-    "de": "Kopf"
+    "de": "Kopf; Anfang, Ende"
    }
   ],
   "婚": [
@@ -4627,16 +5667,6 @@ export default {
     "py": "zì"
    }
   ],
-  "且": [
-   {
-    "c": "月",
-    "de": "Mond; Körper"
-   },
-   {
-    "c": "一",
-    "de": "eins"
-   }
-  ],
   "如": [
    {
     "c": "女",
@@ -4645,6 +5675,16 @@ export default {
    {
     "c": "口",
     "de": "Mund"
+   }
+  ],
+  "除": [
+   {
+    "c": "阝",
+    "de": "Hügel, Ort"
+   },
+   {
+    "c": "余",
+    "de": "übrig"
    }
   ],
   "或": [
@@ -4718,6 +5758,7 @@ export default {
    },
    {
     "c": "昔",
+    "de": "früher",
     "role": "laut",
     "py": "xī"
    }
@@ -4801,6 +5842,16 @@ export default {
     "py": "xiàng"
    }
   ],
+  "展": [
+   {
+    "c": "尸",
+    "de": "Körper"
+   },
+   {
+    "c": "衣",
+    "de": "Kleidung"
+   }
+  ],
   "根": [
    {
     "c": "木",
@@ -4821,6 +5872,7 @@ export default {
    },
    {
     "c": "居",
+    "de": "wohnen",
     "role": "laut",
     "py": "jū"
    }

@@ -4,10 +4,12 @@ import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { promisify } from 'node:util'
-import { LEVELS, levelOf, NAME_WORDS, WORDS } from '../js/content/course.js'
-import { spoken } from '../js/lib/pinyin.js'
+import { SIGNS } from '../js/content/blocks.js'
+import { DICT, LEVELS, levelOf, WORDS } from '../js/content/course.js'
+import { syllableOf } from '../js/lib/blocks.js'
 import { writeVersions } from './data-versions.js'
 import { COMPONENTS } from './components.js'
+import old from '../js/content/generated.js'
 
 const run = promisify(execFile)
 const require = createRequire(import.meta.url)
@@ -75,8 +77,8 @@ for (const w of WORDS) {
 }
 
 const need = new Set(DRILL.flatMap((b) => [1, 2, 3, 4].map((t) => b + t)))
-for (const h of synth) for (const s of spoken(WORDS.find((w) => w.hanzi === h).syls, h)) need.add(s.base + (s.tone === 5 ? 1 : s.tone))
-for (const w of NAME_WORDS) for (const s of spoken(w.syls, w.hanzi)) need.add(s.base + s.tone)
+// Zeichen, die allein kein Kurswort sind, spricht die Seite „Wortbausteine“ als Silbe
+for (const c of new Set(WORDS.flatMap((w) => [...w.hanzi]))) if (!DICT.has(c) && syllableOf(c)) need.add(syllableOf(c))
 const syls = {}
 const noSyl = []
 for (const s of need) {
@@ -97,7 +99,8 @@ const mmh = new Map(
       return [e.character, e]
     }),
 )
-const gloss = (c) => COMPONENTS[c] ?? WORDS.find((w) => w.hanzi === c)?.de
+const signs = new Map(SIGNS.trim().split('\n').map((l) => l.split('|')))
+const gloss = (c) => COMPONENTS[c] ?? signs.get(c) ?? WORDS.find((w) => w.hanzi === c)?.de
 const unknown = new Set()
 const parts = {}
 for (const c of chars) {
@@ -106,6 +109,7 @@ for (const c of chars) {
   const comps = [...e.decomposition].filter((x) => !/[\u2ff0-\u2fff？]/.test(x) && x !== c)
   if (comps.length < 2 || comps.length > 3) continue
   const et = e.etymology ?? {}
+  if (et.type === 'pictographic') continue // 日 ist das Bild einer Sonne, nicht 口 + 一
   const out = comps.map((x) => ({
     c: x,
     de: gloss(x),
@@ -129,7 +133,7 @@ save('syllables.json', syls)
 save('strokes.json', strokes)
 writeFileSync(
   'js/content/generated.js',
-  '// Erzeugt von scripts/build-data.js, nicht von Hand ändern.\nexport default ' + JSON.stringify({ drill: DRILL.filter((b) => [1, 2, 3, 4].every((t) => syls[b + t])), voice2, synth, parts }, null, 1) + '\n',
+  '// Erzeugt von scripts/build-data.js, nicht von Hand ändern.\nexport default ' + JSON.stringify({ drill: DRILL.filter((b) => [1, 2, 3, 4].every((t) => syls[b + t])), voice2, synth, mute: [...new Set([...(old.mute ?? []), ...noSyl])], parts }, null, 1) + '\n',
 )
 writeVersions()
 console.log({

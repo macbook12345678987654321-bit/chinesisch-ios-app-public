@@ -47,10 +47,10 @@ const ICONS = {
 export const Icon = ({ n, size = 24 }) =>
   html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${ICONS[n]} /></svg>`
 
-export function Play({ word, tokens, big }) {
+export function Play({ word, line, big }) {
   return html`<button type="button" class=${big ? 'play big' : 'play'} aria-label="Anhören" onClick=${(e) => {
     e.stopPropagation()
-    quiet(word ? playWord(word) : playSentence(tokens))
+    quiet(word ? playWord(word) : playSentence(line))
   }}>
       <${Icon} n="play" size=${big ? 34 : 22} />
     </button>`
@@ -84,6 +84,6 @@ export function SpokenHint({ w }) {
 
 export const Top = ({ title, back, children }) =>
   html`<header class="top">
-    ${back && html`<button type="button" class="icon" aria-label="Zurück" onClick=${() => go(back)}><${Icon} n="back" /></button>`}
+    ${back && html`<button type="button" class="icon" aria-label="Zurück" onClick=${() => (typeof back === 'function' ? back() : go(back))}><${Icon} n="back" /></button>`}
     <h1>${title}</h1>${children}
   </header>`

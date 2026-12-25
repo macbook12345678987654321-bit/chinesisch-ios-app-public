@@ -8,9 +8,9 @@
 // Neue Dateien der App gehören in diese Liste. `npm test` meldet, wenn eine fehlt.
 const FILES = [
   './', 'sw.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'css/style.css', 'js/main.js',
-  'js/content/course.js', 'js/content/generated.js', 'js/content/questions.js', 'js/content/units.js', 'js/content/units2.js', 'js/content/units3.js', 'js/content/voices.js',
-  'js/lib/audio.js', 'js/lib/data.js', 'js/lib/exercises.js', 'js/lib/html.js', 'js/lib/mic.js', 'js/lib/offline.js', 'js/lib/pinyin.js', 'js/lib/pitch.js', 'js/lib/srs.js', 'js/lib/store.js',
-  'js/ui/App.js', 'js/ui/Course.js', 'js/ui/Options.js', 'js/ui/Practice.js', 'js/ui/Review.js', 'js/ui/Say.js', 'js/ui/Session.js', 'js/ui/Tones.js', 'js/ui/Write.js', 'js/ui/bits.js',
+  'js/content/blocks.js', 'js/content/course.js', 'js/content/generated.js', 'js/content/questions.js', 'js/content/units.js', 'js/content/units2.js', 'js/content/units3.js', 'js/content/talks.js', 'js/content/voices.js',
+  'js/lib/audio.js', 'js/lib/blocks.js', 'js/lib/data.js', 'js/lib/exercises.js', 'js/lib/html.js', 'js/lib/mic.js', 'js/lib/offline.js', 'js/lib/pinyin.js', 'js/lib/pitch.js', 'js/lib/srs.js', 'js/lib/store.js',
+  'js/ui/App.js', 'js/ui/Blocks.js', 'js/ui/Course.js', 'js/ui/Options.js', 'js/ui/Practice.js', 'js/ui/Review.js', 'js/ui/Say.js', 'js/ui/Session.js', 'js/ui/Talks.js', 'js/ui/Tones.js', 'js/ui/Write.js', 'js/ui/bits.js',
   'js/vendor/hanzi-writer.js', 'js/vendor/htm.js', 'js/vendor/preact-hooks.js', 'js/vendor/preact.js', 'js/vendor/ts-fsrs.js',
 ]
 const url = (path) => new URL(path, self.registration.scope).href
@@ -70,7 +70,14 @@ self.addEventListener('install', (e) => {
   e.waitUntil(check(true))
 })
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
-self.addEventListener('message', (e) => { if (e.data === 'pruefen') e.waitUntil(check().catch(() => {})) })
+self.addEventListener('message', (e) => {
+  if (e.data === 'pruefen') e.waitUntil(check().catch(() => {}))
+  // Die Seite fragt nach dem Start nach: War die neue Fassung schneller fertig als sie, ging die Meldung ins Leere.
+  if (e.data === 'stand') e.waitUntil((async () => {
+    const used = await current()
+    if (used && used !== (await newest())) e.source?.postMessage('neue-fassung')
+  })())
+})
 
 async function page(request) {
   const name = await newest(), hit = name && (await (await caches.open(name)).match(HOME))

@@ -7,7 +7,8 @@ Töne zuerst, auf Deutsch, für ein paar Minuten am Tag. HSK 1 bis 3 vollständi
 ## Entscheidungen
 
 1. **Töne sind kein Extra.** Jede Wortlektion fragt sie ab, dazu kommt ein eigener Trainer. Töne haben Farbe *und* Form, damit es auch bei Farbenblindheit klappt.
-2. **Echte Stimmen vor Computerstimmen.** 894 von 982 Wörtern haben eine menschliche Aufnahme. Dazu kommen 296 Alltagssätze, am Stück gesprochen von 115 Menschen (AISHELL-3). Nur Kurssätze, Dialoge und die restlichen Wörter nutzen die chinesische Stimme des iPhones.
+2. **Echte Stimmen vor Computerstimmen.** 894 von 982 Wörtern haben eine menschliche Aufnahme. Dazu kommen 296 Alltagssätze, am Stück gesprochen von 115 Menschen (AISHELL-3). Kurssätze, Dialoge, Gespräche und die restlichen Wörter spricht eine Computerstimme, die vorab erzeugt und als Datei mitgeliefert wird. Die eingebaute Stimme des iPhones blieb im Test stumm und wird nicht mehr benutzt.
+   Sätze klingen immer am Stück, nie aus einzelnen Wörtern zusammengesetzt.
 3. **Nur bekannte Wörter in Sätzen.** Ein automatischer Test erzwingt das.
 4. **Ehrliche Rückmeldung.** Die Tonkurve zeigt den Unterschied, vergibt aber keine Note.
 5. **Kein Druck.** Keine Herzen, keine Energie, keine Serie, die reißen kann. Alle Lektionen sind offen.
@@ -26,9 +27,14 @@ Zwei Wörter kennenlernen → sofort abrufen → alle Wörter mischen (Hören, T
 | `js/ui/` | Bildschirme |
 | `js/vendor/` | mitgelieferte Bibliotheken (Preact, htm, ts-fsrs, Hanzi Writer) |
 | `sw.js` | Offline-Betrieb und Updates |
-| `data/` | Aufnahmen und Strichdaten, gebaut von `scripts/build-data.js` und `build-voices.js` |
+| `data/` | Aufnahmen und Strichdaten, gebaut von `scripts/build-data.js`, `build-voices.js` und `build-speech.js` |
 
 Bewusst ohne Build-Schritt: Was im Repo liegt, läuft direkt im Browser.
+
+## Gespräche und Wortbausteine
+
+- **Gespräche** setzen die Wörter bis HSK 2 voraus. Alles andere zeigt die App vorher als neues Wort, ein Test erzwingt das. Ein Gespräch ist eine einzige Tonspur, damit das iPhone zwischen den Sätzen nichts abbricht.
+- **Wortbausteine** zerlegen zuerst in bekannte Wörter (电影院 = 电影 + 院), dann in Zeichen, dann in Sinn- und Lautteil. Die Wortfamilie zeigt, wo ein Teil wiederkehrt.
 
 ## Als Nächstes
 

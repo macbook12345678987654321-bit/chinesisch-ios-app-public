@@ -74,8 +74,8 @@ export function UnitPage({ no }) {
         html`<h2>Dialog</h2>
         <div class="row wrap"><button type="button" onClick=${() => go(`dialog-${no}`)}>Hören und verstehen</button>${[...new Set(u.dialog.map((l) => l.who))].map((w, i) => html`<button type="button" key=${w} onClick=${() => go(`rolle-${no}-${i}`)}><span><${Zh}>${w}</${Zh}> sprechen</span></button>`)}</div>
         <div class="toggles"><label><input type="checkbox" checked=${py} onChange=${(e) => setPy(e.target.checked)} />Pinyin</label><label><input type="checkbox" checked=${de} onChange=${(e) => setDe(e.target.checked)} />Deutsch</label></div>
-        <div class="dialog">${u.dialog.map((l, i) => html`<div key=${i} class=${l.who === u.dialog[0].who ? 'line' : 'line other'}><${Play} tokens=${l.tokens} /><div><small lang="zh-Hans">${l.who}</small><${Sentence} tokens=${l.tokens} pinyin=${py} />${de && html`<p class="muted">${l.de}</p>`}</div></div>`)}</div>
-        <p class="muted">Tippe auf ein Wort, um es zu hören und nachzuschlagen. Sätze spricht die Computerstimme deines Geräts.</p>`
+        <div class="dialog">${u.dialog.map((l, i) => html`<div key=${i} class=${l.who === u.dialog[0].who ? 'line' : 'line other'}><${Play} line=${l} /><div><small lang="zh-Hans">${l.who}</small><${Sentence} tokens=${l.tokens} pinyin=${py} />${de && html`<p class="muted">${l.de}</p>`}</div></div>`)}</div>
+        <p class="muted">Tippe auf ein Wort, um es zu hören und nachzuschlagen. Die Sätze spricht eine Computerstimme, einzelne Wörter fast immer ein Mensch.</p>`
       }
     </main>`
 }
@@ -101,7 +101,7 @@ export function Words() {
             open === w.hanzi &&
             html`<div class="more"><${SpokenHint} w=${w} /><${Parts} w=${w} />
             <p class="muted">HSK ${levelOf(w)}, Einheit ${w.unit}${card && ` · nächste Wiederholung ${new Date(card.due).toLocaleDateString('de-DE')}`}${!w.hsk && ' · Zusatzwort'}</p>
-            <div class="row"><button type="button" onClick=${() => go(`schreiben-${encodeURIComponent([...w.hanzi][0])}`)}>Schreiben üben</button>${!card && html`<button type="button" onClick=${() => update((s) => ({ cards: review(review(s.cards, `r:${w.hanzi}`, Rating.Good), `l:${w.hanzi}`, Rating.Good) }))}>Kenne ich schon</button>`}</div></div>`
+            <div class="row"><button type="button" onClick=${() => go(`baustein-${encodeURIComponent(w.hanzi)}`)}>Bausteine</button><button type="button" onClick=${() => go(`schreiben-${encodeURIComponent([...w.hanzi][0])}`)}>Schreiben</button>${!card && html`<button type="button" onClick=${() => update((s) => ({ cards: review(review(s.cards, `r:${w.hanzi}`, Rating.Good), `l:${w.hanzi}`, Rating.Good) }))}>Kenne ich schon</button>`}</div></div>`
           }
         </li>`
       })}</ul>

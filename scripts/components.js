@@ -1,6 +1,63 @@
 // Deutsche Kurzbedeutungen häufiger Zeichenbestandteile. Zeichen, die selbst Kurswörter sind, kommen aus dem Kurs.
 export const COMPONENTS = Object.fromEntries(
   `
+各 jeder
+尔 du (alt)
+与 und, mit
+兵 Soldat
+曲 krumm, Melodie
+林 Wald
+谷 Tal
+瓦 Ziegel
+甘 süß
+舟 Boot
+石 Stein
+勹 umwickeln
+匕 Löffel
+虫 Insekt
+示 zeigen, Altar
+免 vermeiden
+⺮ Bambus
+彡 Haare, Streifen
+尸 Körper
+未 noch nicht
+至 ankommen
+旦 Morgen
+布 Tuch
+亡 verlieren
+卩 kniender Mensch
+廾 zwei Hände
+丁 Nagel
+壴 Trommel
+冂 Rahmen
+厶 für sich
+亠 Deckel
+疋 Fuß
+矢 Pfeil
+入 eintreten
+圣 heilig
+责 Verantwortung
+爪 Klaue
+余 übrig
+革 Leder
+退 zurückweichen
+具 Gerät
+亦 auch
+丰 üppig
+建 bauen
+犬 Hund
+邦 Staat
+尤 besonders
+另 anderer
+昔 früher
+官 Beamter
+取 nehmen
+糸 Seide
+巳 Schlange
+⺼ Fleisch, Körper
+仌 Eis
+无 ohne
+尺 Fuß (Längenmaß)
 亻 Mensch
 氵 Wasser
 讠 Sprache

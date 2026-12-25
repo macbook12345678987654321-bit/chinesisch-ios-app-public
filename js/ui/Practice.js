@@ -17,6 +17,7 @@ export const reached = (s) =>
   )
 const testKey = (l) => `t-${l}`
 export const dialogKey = (no) => `d-${no}`
+export const talkKey = (no) => `g-${no}`
 
 /** Eine Runde Übungen mit Auswertung je Fertigkeit. Übersprungenes zählt nicht. */
 export function Round({ make, back, title, onDone, next }) {
@@ -70,6 +71,7 @@ export function Round({ make, back, title, onDone, next }) {
 
 const mark = (key, value) => update((s) => ({ lessons: { ...s.lessons, [key]: value } }))
 export const doneDialog = (u) => () => mark(dialogKey(u.no), dayKey())
+export const doneTalk = (t) => () => mark(talkKey(t.no), dayKey())
 export const doneTest = (l) => (ok, n) => {
   const old = Number(getState().lessons[testKey(l)]?.split(' ')[1] ?? 0)
   mark(testKey(l), `${dayKey()} ${Math.max(old, Math.round((ok / n) * 100))}`)

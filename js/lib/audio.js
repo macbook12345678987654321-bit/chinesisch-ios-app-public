@@ -1,8 +1,8 @@
-import { bare, DICT, levelOf } from '../content/course.js'
+import { levelOf } from '../content/course.js'
 import { dataUrl } from './data.js'
-import { spoken } from './pinyin.js'
 
-export const packOf = (w) => (w.name ? 'syllables' : `words${levelOf(w)}`)
+export const packOf = (w) => `words${levelOf(w)}`
+const speechOf = (w) => (w.talk ? 'talks' : w.name ? 'speech1' : `speech${levelOf(w)}`)
 const packs = {}
 export function pack(name) {
   return (packs[name] ??= fetch(dataUrl(name))
@@ -37,7 +37,7 @@ export function session(type) {
     }
 }
 
-// iOS erlaubt Ton erst nach einer Berührung: Das erste Antippen schaltet Aufnahmen und Computerstimme frei.
+// iOS erlaubt Ton erst nach einer Berührung: Das erste Antippen schaltet die Wiedergabe frei.
 const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
 if (el)
   addEventListener(
@@ -47,7 +47,6 @@ if (el)
         el.src = SILENCE
         el.play().catch(() => {})
       }
-      if ('speechSynthesis' in globalThis && !speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(''))
     },
     { once: true, capture: true },
   )
@@ -58,7 +57,6 @@ export function stop() {
   run++
   release?.()
   el?.pause()
-  if ('speechSynthesis' in globalThis) speechSynthesis.cancel()
 }
 
 function playBuffer(buf, id, type = 'audio/mpeg', speed = 1) {
@@ -74,7 +72,8 @@ function playBuffer(buf, id, type = 'audio/mpeg', speed = 1) {
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       done()
     }
-    const limit = setTimeout(end, 8000)
+    // Notbremse, falls Safari das Ende nicht meldet
+    const limit = setTimeout(end, 8000 + ((buf.byteLength ?? buf.size) / RATE / speed) * 1300)
     release = end
     el.src = url
     el.defaultPlaybackRate = el.playbackRate = speed // Tonhöhe bleibt dabei erhalten
@@ -94,119 +93,68 @@ function playBuffer(buf, id, type = 'audio/mpeg', speed = 1) {
   })
 }
 
-let voice = null
-function findVoice() {
-  if (!('speechSynthesis' in globalThis)) return null
-  const v = speechSynthesis.getVoices().filter((x) => /^(zh|cmn)[-_](CN|Hans)/i.test(x.lang))
-  return (voice = v.find((x) => /premium|enhanced|erweitert/i.test(x.name + x.voiceURI)) ?? v.find((x) => x.localService) ?? v[0] ?? null)
-}
-if ('speechSynthesis' in globalThis) {
-  findVoice()
-  speechSynthesis.addEventListener?.('voiceschanged', findVoice)
+const clipOf = async (packName, key) => {
+  const b = (await pack(packName))[key]
+  if (!b) throw new Error(`Aufnahme fehlt: ${key}`)
+  return bytes(b)
 }
 
-let speaking = null
-function tts(text, id, rate, pitch = 1) {
-  return new Promise((done) => {
-    if (id !== run) return done()
-    const u = new SpeechSynthesisUtterance(text)
-    u.lang = 'zh-CN'
-    u.voice = voice
-    u.rate = rate
-    u.pitch = pitch
-    const end = () => {
-      clearTimeout(limit)
-      if (speaking === u) speaking = null
-      done()
-    }
-    const limit = setTimeout(end, 1500 + text.length * 900)
-    u.onend = u.onerror = end
-    speaking = u // Safari verwirft sonst laufende Ansagen samt Ende-Ereignis
-    speechSynthesis.speak(u)
-  })
-}
-
-async function human(w, id) {
-  const b = (await pack(packOf(w)))[w.hanzi]
-  if (!b) return false
-  await playBuffer(bytes(b), id)
-  return true
-}
-async function chain(w, id) {
-  const p = await pack('syllables')
-  for (const s of spoken(w.syls, w.hanzi)) {
-    const b = p[s.base + (s.tone === 5 ? 1 : s.tone)]
-    if (b && id === run) await playBuffer(bytes(b), id)
-  }
-}
-
-/** Wort: echte Aufnahme, sonst Systemstimme, sonst Einzelsilben. */
+/** Wort: Aufnahme eines Menschen; wo es keine gibt, eine Computerstimme aus den Satzpaketen. */
 export async function playWord(w) {
   stop()
   const id = run
-  if (await human(w, id)) return
-  if (voice ?? findVoice()) return tts(w.hanzi, id, 0.8)
-  return chain(w, id)
+  const b = w.name || w.talk ? null : (await pack(packOf(w)))[w.hanzi]
+  await playBuffer(b ? bytes(b) : await clipOf(speechOf(w), w.hanzi), id)
 }
 export async function playKey(name, key) {
   stop()
   const id = run
-  const b = (await pack(name))[key]
-  if (b) await playBuffer(bytes(b), id)
+  await playBuffer(await clipOf(name, key), id)
 }
 export async function playRaw(buf, type) {
   stop()
   await playBuffer(buf, run, type)
 }
 
-/** Satz: Systemstimme (natürliche Satzmelodie), sonst Wort für Wort. */
-export async function playSentence(tokens, rate = 0.8) {
-  stop()
-  await say(tokens, run, rate)
-}
-
-/** Ganzer Satz, von einem Menschen gesprochen. false = unterbrochen */
-export async function playVoice(zh, speed = 1) {
+/** Ein ganzer Satz am Stück. Liefert false, wenn etwas anderes dazwischenkam. */
+export async function playSentence(s, speed = 1) {
   stop()
   const id = run
-  const b = (await pack('voices'))[zh]
-  if (!b) throw new Error('Aufnahme fehlt')
-  await playBuffer(bytes(b), id, 'audio/mpeg', speed)
+  await playBuffer(await clipOf(s.pack, s.key), id, 'audio/mpeg', speed)
   return id === run
 }
 
-/** Satz aus echten Wortaufnahmen; nur Wörter ohne Aufnahme spricht die Computerstimme. Liefert false, wenn unterbrochen. */
-export async function playHuman(tokens) {
+// Die Satzaufnahmen haben eine feste Bitrate von 32 kbit/s: 96 Byte sind ein Rahmen von 24 ms.
+const RATE = 4000
+const PAUSE = '//NExAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+/** Mehrere Sätze als eine einzige Tonspur: ein Tippen genügt, und das iPhone kann mittendrin nichts abschneiden. */
+export async function playLines(lines, speed = 1, onLine) {
   stop()
   const id = run
-  for (const t of tokens) {
-    const w = DICT.get(bare(t))
-    if (id !== run) return false
-    if (!w || (await human(w, id))) continue
-    if (voice ?? findVoice()) await tts(w.hanzi, id, 0.8)
-    else await chain(w, id)
+  const pause = new Uint8Array(bytes(PAUSE))
+  const parts = [],
+    starts = []
+  let size = 0
+  for (const l of lines) {
+    const b = new Uint8Array(await clipOf(l.pack, l.key))
+    starts.push(size / RATE)
+    parts.push(b)
+    size += b.length
+    for (let i = 0; i < 18; i++) parts.push(pause), (size += pause.length)
   }
-  return id === run
-}
-
-/** Dialog am Stück. Zwei Stimmlagen machen hörbar, wer spricht. */
-export async function playLines(lines, rate = 0.8, onLine) {
-  stop()
-  const id = run
-  const first = lines[0]?.who
-  for (const [i, l] of lines.entries()) {
+  if (id !== run) return
+  let now = -1
+  const tick = () => {
     if (id !== run) return
-    onLine?.(i)
-    await say(l.tokens, id, rate, l.who === first ? 1 : 1.35)
-    if (id === run) await new Promise((r) => setTimeout(r, 350))
+    const i = starts.findLastIndex((t) => t <= el.currentTime + 0.02)
+    if (i !== now && i >= 0) onLine?.((now = i))
   }
-  if (id === run) onLine?.(null)
-}
-async function say(tokens, id, rate, pitch = 1) {
-  if (voice ?? findVoice()) return tts(tokens.join(''), id, rate, pitch)
-  for (const t of tokens) {
-    const w = DICT.get(bare(t))
-    if (w && id === run && !(await human(w, id))) await chain(w, id)
+  el?.addEventListener('timeupdate', tick)
+  try {
+    await playBuffer(new Blob(parts), id, 'audio/mpeg', speed)
+  } finally {
+    el?.removeEventListener('timeupdate', tick)
+    if (id === run) onLine?.(null)
   }
 }
 export const quiet = (p) => void p.catch(() => {})

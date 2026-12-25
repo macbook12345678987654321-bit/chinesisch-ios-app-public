@@ -131,7 +131,7 @@ export function role(u, who) {
       before.push(l)
       continue
     }
-    out.push({ t: 'say', s: { tokens: l.tokens, de: l.de, unit: u.no }, before })
+    out.push({ t: 'say', s: l, before })
     before = []
   }
   return out

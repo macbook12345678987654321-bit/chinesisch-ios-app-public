@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from './expect.js'
 import generated from '../js/content/generated.js'
-import { bare, DICT, levelOf, LEVELS, NAME_WORDS, UNITS, VOICES, WORDS } from '../js/content/course.js'
+import { SIGNS, WHY } from '../js/content/blocks.js'
+import { bare, DICT, EXTRA, levelOf, LEVELS, NAME_WORDS, TALKS, UNITS, VOICES, WORDS } from '../js/content/course.js'
+import { blockRound, explain, FAMILIES, family, gloss, pieces, sounds, syllableOf } from '../js/lib/blocks.js'
 import { buildOk, lesson, levelTest, listenRound, role, search, sentences, speakRound } from '../js/lib/exercises.js'
 import { contour } from '../js/lib/pitch.js'
 
@@ -83,6 +85,97 @@ describe('Hören und Sprechen', () => {
       const who = [...new Set(u.dialog.map((x) => x.who))]
       expect(who.flatMap((w) => role(u, w))).toHaveLength(u.dialog.length)
     }
+  })
+})
+
+describe('Aufnahmen ganzer Sätze', () => {
+  const packs = Object.fromEntries(['speech1', 'speech2', 'speech3', 'talks', 'voices'].map((n) => [n, json(n)]))
+  const lines = [...UNITS.flatMap((u) => [...u.sentences, ...u.dialog]), ...TALKS.flatMap((t) => t.dialog)]
+  it('jeder Satz und jede Dialogzeile hat genau eine eigene Aufnahme', () => {
+    const missing = [...lines, ...VOICES].filter((l) => !packs[l.pack][l.key]).map((l) => l.key)
+    expect(missing).toEqual([])
+  })
+  it('Wörter ohne menschliche Aufnahme, Namen und Zusatzwörter sind ebenfalls vertont', () => {
+    const missing = [
+      ...WORDS.filter((w) => generated.synth.includes(w.hanzi) && !packs[`speech${levelOf(w)}`][w.hanzi]),
+      ...NAME_WORDS.filter((w) => !packs.speech1[w.hanzi]),
+      ...EXTRA.filter((w) => !packs.talks[w.hanzi]),
+    ].map((w) => w.hanzi)
+    expect(missing).toEqual([])
+  })
+  it('besteht aus lückenlosen 24-ms-Rahmen, damit Dialoge am Stück laufen, und hat eine glaubhafte Länge', () => {
+    for (const l of lines) {
+      const b = Buffer.from(packs[l.pack][l.key], 'base64')
+      expect(b.length % 96, l.key).toBe(0)
+      for (let i = 0; i < b.length; i += 96) if (b[i] !== 0xff || (b[i + 1] & 0xe0) !== 0xe0) throw new Error(`Rahmen ${i / 96} in ${l.key}`)
+      const perSyllable = b.length / 4000 / l.tokens.join('').replace(/[^\u4e00-\u9fff]/g, '').length
+      expect(perSyllable > 0.12 && perSyllable < 0.9, `${l.key}: ${perSyllable.toFixed(2)} s je Silbe`).toBe(true)
+    }
+  })
+  it('die App benutzt nirgends die unzuverlässige Sprachausgabe des Geräts', () => {
+    expect(readFileSync(new URL('../js/lib/audio.js', import.meta.url), 'utf8')).not.toContain('speechSynthesis')
+  })
+})
+
+describe('Gespräche', () => {
+  it('haben Länge, Fragen und nur bekannte oder angekündigte Wörter', () => {
+    expect(TALKS.length).toBeGreaterThan(20)
+    for (const t of TALKS) {
+      expect(t.dialog.length, t.title).toBeGreaterThan(8)
+      expect(t.questions, t.title).toHaveLength(2)
+      for (const q of t.questions) expect(new Set(q.opts).size, q.q).toBe(3)
+      for (const l of t.dialog) {
+        expect(l.de, l.key).toBeTruthy()
+        for (const w of l.tokens.map(bare).filter(Boolean)) {
+          expect(DICT.has(w), `${w} in ${l.key}`).toBe(true)
+          const d = DICT.get(w)
+          if (!d.talk && !d.name && levelOf(d) > 2) expect(t.fresh.includes(d), w).toBe(true)
+        }
+      }
+      const who = [...new Set(t.dialog.map((l) => l.who))]
+      expect(who.flatMap((w) => role(t, w))).toHaveLength(t.dialog.length)
+    }
+    for (const w of EXTRA) expect(WORDS.some((x) => x.hanzi === w.hanzi), w.hanzi).toBe(false)
+  })
+})
+
+describe('Wortbausteine', () => {
+  const long = WORDS.filter((w) => [...w.hanzi].length > 1)
+  it('erklären jedes mehrsilbige Wort der Stufen 1 bis 3 lückenlos', () => {
+    for (const w of long) {
+      const p = pieces(w)
+      expect(explain(w.hanzi), w.hanzi).toBeTruthy()
+      expect(p.length, w.hanzi).toBeGreaterThan(1)
+      expect(p.map((x) => x.zh).join('')).toBe(w.hanzi)
+      expect(p.flatMap((x) => x.syls).length, w.hanzi).toBe(w.syls.length)
+      for (const x of p) expect(x.de, `${x.zh} in ${w.hanzi}`).toBeTruthy()
+    }
+    for (const l of WHY.trim().split('\n')) expect(DICT.has(l.split('|')[0]), l).toBe(true)
+    const signs = SIGNS.trim().split('\n').map((l) => l.split('|')[0])
+    expect(new Set(signs).size).toBe(signs.length)
+  })
+  it('kennen zu jedem Zeichen Bedeutung, Aussprache und Ton', () => {
+    const syl = json('syllables')
+    const silent = []
+    for (const c of new Set(WORDS.flatMap((w) => [...w.hanzi]))) {
+      expect(gloss(c), c).toBeTruthy()
+      expect(sounds(c).length, c).toBeGreaterThan(0)
+      if (!DICT.has(c) && !syl[syllableOf(c)]) silent.push(c)
+    }
+    expect(silent).toEqual(['据'])
+  })
+  it('stellen Familien und eindeutige Fragen zusammen', () => {
+    expect(family('电').map((w) => w.hanzi)).toContain('电脑')
+    expect(FAMILIES[0].words.length).toBeGreaterThan(9)
+    for (const l of LEVELS)
+      for (let i = 0; i < 20; i++) {
+        const r = blockRound(l, levelOf)
+        expect(r).toHaveLength(10)
+        for (const e of r) {
+          expect(new Set(e.opts).size).toBe(4)
+          expect(e.opts).toContain(e.w.de)
+        }
+      }
   })
 })
 

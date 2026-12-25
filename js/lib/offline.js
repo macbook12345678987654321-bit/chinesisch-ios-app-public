@@ -3,7 +3,7 @@ import { dataUrl } from './data.js'
 
 const CACHE = 'tonfall-daten' // derselbe Name wie in sw.js
 /** Reihenfolge des Vorladens: Der Anfang des Kurses zuerst. */
-export const ORDER = ['words1', 'syllables', 'voices', 'strokes', 'words2', 'words3']
+export const ORDER = ['words1', 'speech1', 'syllables', 'talks', 'voices', 'strokes', 'words2', 'speech2', 'words3', 'speech3']
 
 let status = { have: 0, all: ORDER.length, update: false, failed: false, off: false }
 const subs = new Set()
@@ -51,5 +51,6 @@ export async function startOffline() {
   document.addEventListener('visibilitychange', again)
   addEventListener('online', () => { last = 0; again() })
   await sw.ready
+  sw.controller?.postMessage('stand')
   await loadData()
 }

@@ -1,18 +1,21 @@
 import { html } from '../lib/html.js'
 import { useEffect, useState } from '../vendor/preact-hooks.js'
-import { levelOf, LEVELS, UNITS, WORDS } from '../content/course.js'
+import { levelOf, LEVELS, TALKS, UNITS, WORDS } from '../content/course.js'
 import { pack, quiet, session } from '../lib/audio.js'
 import { dialogRound, levelTest, listenRound, role, speakRound } from '../lib/exercises.js'
-import { useOffline } from '../lib/offline.js'
+import { ORDER, useOffline } from '../lib/offline.js'
 import { dueCards } from '../lib/srs.js'
 import { dayKey, getState, storageOk, useStore } from '../lib/store.js'
 import { go, Icon, ToneMark, Top } from './bits.js'
 import { Course, nextLesson, UnitPage, Words } from './Course.js'
-import { Dialogs, dialogKey, doneDialog, doneTest, reached, Round } from './Practice.js'
+import { blockRound, gloss } from '../lib/blocks.js'
+import { Block, Blocks } from './Blocks.js'
+import { Dialogs, dialogKey, doneDialog, doneTalk, doneTest, reached, Round, talkKey } from './Practice.js'
 import { Options } from './Options.js'
 import { Review } from './Review.js'
 import { Lesson } from './Session.js'
 import { Speak, ToneDrill, Tones } from './Tones.js'
+import { Talk, Talks } from './Talks.js'
 import { Write } from './Write.js'
 
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
@@ -29,6 +32,7 @@ function Home() {
     return { d, n: s.days[dayKey(d)] ?? 0 }
   })
   const hear = UNITS.find((u) => s.lessons[`${u.no}-${u.lessons.length + 1}`]?.startsWith('2') && !s.lessons[dialogKey(u.no)])
+  const talk = UNITS[reached(s) - 1].level > 1 && TALKS.find((t) => !s.lessons[talkKey(t.no)])
   const max = Math.max(30, ...week.map((x) => x.n))
   return html`<main class="home">
       <div class="hero">
@@ -45,6 +49,7 @@ function Home() {
       ${next && (due > 0 || learned > 0) && html`<button type="button" class="tile" onClick=${() => go(`lektion-${next.u.no}-${next.no}`)}><span><small>Als Nächstes im Kurs</small><b>${next.u.title}</b><small>Einheit ${next.u.no}, Lektion ${next.no}</small></span><${Icon} n="right" /></button>`}
       <button type="button" class="tile" onClick=${() => go('toene-einzeln')}><span><small>Zwei Minuten</small><b>Töne hören</b><small>15 kurze Fragen</small></span><span class="tilemarks">${[1, 2, 3, 4].map((t) => html`<${ToneMark} key=${t} tone=${t} size=${26} />`)}</span></button>
       ${hear && html`<button type="button" class="tile" onClick=${() => go(`dialog-${hear.no}`)}><span><small>Dialog verstehen</small><b>${hear.title}</b><small>Zuhören und zwei Fragen beantworten</small></span><${Icon} n="right" /></button>`}
+      ${talk && html`<button type="button" class="tile" onClick=${() => go(`gespraech-${talk.no}`)}><span><small>Gespräch hören</small><b>${talk.title}</b><small>${talk.intro}</small></span><${Icon} n="right" /></button>`}
       <section><h2>Dein Wortschatz</h2>
         <ul class="bars levels">${LEVELS.map((l) => {
           const all = WORDS.filter((w) => w.hsk && levelOf(w) === l),
@@ -89,7 +94,7 @@ export function App() {
   useEffect(() => {
     session('playback')
     // Vorab in den Arbeitsspeicher: Auf dem iPhone darf zwischen Tippen und Ton keine lange Pause liegen.
-    quiet(['words1', 'syllables', 'voices', 'words2', 'words3'].reduce((p, n) => p.then(() => pack(n)), Promise.resolve()))
+    quiet(ORDER.filter((n) => n !== 'strokes').reduce((p, n) => p.then(() => pack(n)), Promise.resolve()))
     void navigator.storage?.persist?.().catch(() => {})
   }, [])
 
@@ -110,11 +115,20 @@ export function App() {
   const who = u && [...new Set(u.dialog.map((l) => l.who))][no]
   if (name === 'rolle' && who)
     return html`<${Round} key=${route} title=${`${u.title}: ${who}`} back=${`einheit-${u.no}`} make=${() => role(u, who)} />`
+  const talk = TALKS[Number(a) - 1]
+  if (name === 'gespraechsfragen' && talk)
+    return html`<${Round} key=${route} title=${talk.title} back=${`gespraech-${talk.no}`} make=${() => dialogRound(talk)} onDone=${doneTalk(talk)} next=${TALKS[talk.no] && { label: 'Nächstes Gespräch', to: `gespraech-${talk.no + 1}` }} />`
+  const part = talk && [...new Set(talk.dialog.map((l) => l.who))][no]
+  if (name === 'gespraechsrolle' && part)
+    return html`<${Round} key=${route} title=${`${talk.title}: ${part}`} back=${`gespraech-${talk.no}`} make=${() => role(talk, part)} />`
+  if (name === 'bausteinrunde' && LEVELS.includes(Number(a)))
+    return html`<${Round} key=${route} title=${`Wortbausteine HSK ${a}`} back="bausteine" make=${() => blockRound(Number(a), levelOf)} />`
   if (name === 'test' && LEVELS.includes(Number(a)))
     return html`<${Round} key=${route} title=${`Stufentest HSK ${a}`} back="toene" make=${() => levelTest(Number(a))} onDone=${doneTest(Number(a))} />`
-  const tab = name === 'einheit' ? 'kurs' : name === 'dialoge' ? 'toene' : name
+  const page = name === 'dialoge' ? html`<${Dialogs} />` : name === 'gespraeche' ? html`<${Talks} />` : name === 'gespraech' && talk ? html`<${Talk} key=${route} no=${talk.no} />` : name === 'bausteine' ? html`<${Blocks} />` : name === 'baustein' && gloss(a) ? html`<${Block} key=${route} zh=${a} />` : null
+  const tab = name === 'einheit' ? 'kurs' : page ? 'toene' : name
   return html`
-      ${tab === 'kurs' ? (u ? html`<${UnitPage} key=${u.no} no=${u.no} />` : html`<${Course} />`) : name === 'dialoge' ? html`<${Dialogs} />` : tab === 'toene' ? html`<${Tones} />` : tab === 'schreiben' ? html`<${Write} key=${a} start=${a} />` : tab === 'woerter' ? html`<${Words} />` : tab === 'optionen' ? html`<${Options} />` : html`<${Home} />`}
+      ${tab === 'kurs' ? (u ? html`<${UnitPage} key=${u.no} no=${u.no} />` : html`<${Course} />`) : page ?? (tab === 'toene' ? html`<${Tones} />` : tab === 'schreiben' ? html`<${Write} key=${a} start=${a} />` : tab === 'woerter' ? html`<${Words} />` : tab === 'optionen' ? html`<${Options} />` : html`<${Home} />`)}
       ${offline.update && html`<div class="update" role="status"><span>Neue Version ist da.</span><button type="button" onClick=${() => location.reload()}>Jetzt laden</button></div>`}
       <nav class="tabs">${TABS.map(([id, label, icon]) => html`<a key=${id} href=${`#${id}`} aria-current=${tab === id ? 'page' : undefined}><${Icon} n=${icon} /><span>${label}</span></a>`)}</nav>
     `

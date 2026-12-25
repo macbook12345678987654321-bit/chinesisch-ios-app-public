@@ -2,12 +2,14 @@ import { html } from '../lib/html.js'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from '../vendor/preact-hooks.js'
 import { DICT, UNITS } from '../content/course.js'
 import gen from '../content/generated.js'
-import { playLines, playSentence, playVoice, playWord, quiet, stop } from '../lib/audio.js'
+import { playLines, playSentence, playWord, quiet, stop } from '../lib/audio.js'
 import { again, buildOk, hasRecording, lesson, sentences } from '../lib/exercises.js'
+import { explain } from '../lib/blocks.js'
 import { check } from '../lib/pinyin.js'
 import { learn } from '../lib/srs.js'
 import { countAnswer, dayKey, update } from '../lib/store.js'
 import { Say } from './Say.js'
+import { Pieces } from './Blocks.js'
 import { go, Icon, Pinyin, Play, SpokenHint, ToneMark, TONE_NAMES, Zh } from './bits.js'
 
 const parts = gen.parts
@@ -44,7 +46,7 @@ export const ToneOption = ({ tones }) =>
 export const toneLabel = (t) => t.map((x) => TONE_NAMES[x]).join(', dann ')
 export { Options }
 
-const hearS = (s, slow = false) => (s.voice ? playVoice(s.tokens.join(''), slow ? 0.7 : 1) : playSentence(s.tokens, slow ? 0.55 : 0.8))
+const hearS = (s, slow = false) => playSentence(s, slow ? 0.7 : 1)
 /** done(null) = übersprungen */
 export function View({ ex, done }) {
   const [peek, setPeek] = useState(false)
@@ -58,7 +60,7 @@ export function View({ ex, done }) {
   useEffect(() => {
     if (ex.t === 'intro' || ex.t === 'hear' || ex.t === 'tone' || ex.t === 'mean') quiet(playWord(ex.w))
     if (ex.t === 'sense') quiet(hearS(ex.s))
-    if (ex.t === 'dialog') quiet(playLines(ex.lines, 0.8, setLine))
+    if (ex.t === 'dialog') quiet(playLines(ex.lines, 1, setLine))
   }, [ex])
   useEffect(() => {
     if (result) next.current?.focus({ preventScroll: true })
@@ -84,7 +86,7 @@ export function View({ ex, done }) {
         <p class="de">${w.de}</p>
         <${Play} word=${w} big />
         ${!hasRecording(w) && html`<p class="muted">Computerstimme</p>`}
-        <${Parts} w=${w} />
+        ${explain(w.hanzi) ? html`<${Pieces} w=${w} />` : html`<${Parts} w=${w} />`}
       </div>`
   } else if (ex.t === 'mean') {
     const { w } = ex
@@ -126,16 +128,25 @@ export function View({ ex, done }) {
             s,
             tiles.map((i) => ex.tiles[i]),
           )
-          quiet(playSentence(s.tokens))
+          quiet(playSentence(s))
           finish(ok, html`<${Zh}>${s.tokens.join('')}</${Zh}>`)
         }}>Prüfen</button>`
       }`
   } else if (ex.t === 'say') {
     body = html`<${Say} s=${ex.s} before=${ex.before} finish=${(ok) => finish(ok)} skip=${() => done(null)} />`
+  } else if (ex.t === 'block' || ex.t === 'root') {
+    const { w } = ex,
+      right = w.de
+    const word = (x) => html`<li key=${x.hanzi}><${Zh}>${x.hanzi}</${Zh}><small>${x.de}</small></li>`
+    body = html`<h2>${ex.t === 'block' ? 'Was ergibt das zusammen?' : 'Was steuert dieser Baustein bei?'}</h2><div class="card ask">
+        ${ex.t === 'block' ? html`<div class="pieces">${ex.parts.map((p, i) => html`<div key=${i}><${Zh}>${p.zh}</${Zh}><span class="py">${p.syls.length ? html`<${Pinyin} syls=${p.syls} />` : '-r'}</span><small>${p.de}</small></div>`)}</div>` : html`<p class="hanzi"><${Zh}>${w.hanzi}</${Zh}></p><ul class="kin">${ex.words.map(word)}</ul>`}
+        ${result && ex.t === 'block' && html`<p class="why">${explain(w.hanzi)}</p><${Play} word=${w} />`}
+      </div>
+      <${Options} opts=${ex.opts} chosen=${chosen} right=${(o) => o === right} render=${(o) => o} onPick=${(i) => choose(ex.opts[i] === right, right)(i)} />`
   } else if (ex.t === 'dialog') {
     const right = ex.q.opts[0]
     body = html`<h2>Hör zu und antworte</h2><div class="card ask">
-      <div class="hearrow"><button type="button" class="play big" aria-label="Dialog anhören" onClick=${() => quiet(playLines(ex.lines, 0.8, setLine))}><${Icon} n="play" size=${34} /></button><button type="button" class="slow" onClick=${() => quiet(playLines(ex.lines, 0.55, setLine))}>Langsam</button></div>
+      <div class="hearrow"><button type="button" class="play big" aria-label="Dialog anhören" onClick=${() => quiet(playLines(ex.lines, 1, setLine))}><${Icon} n="play" size=${34} /></button><button type="button" class="slow" onClick=${() => quiet(playLines(ex.lines, 0.7, setLine))}>Langsam</button></div>
       <p class="muted" aria-live="off">${line === null ? `${ex.lines.length} Sätze` : `Satz ${line + 1} von ${ex.lines.length}`}</p>
       ${(result || peek) && html`<ul class="script">${ex.lines.map((l, i) => html`<li key=${i} class=${line === i ? 'now' : ''}><b lang="zh-Hans">${l.who}</b> <${Zh}>${l.tokens.join('')}</${Zh}>${result && html`<small>${l.de}</small>`}</li>`)}</ul>`}
       ${!result && !peek && html`<button type="button" class="plain" onClick=${() => setPeek(true)}>Text mitlesen</button>`}
