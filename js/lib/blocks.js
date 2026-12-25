@@ -3,6 +3,7 @@ import { DICT, WORDS } from '../content/course.js'
 import gen from '../content/generated.js'
 import { shuffle } from './exercises.js'
 
+export const shuffled = shuffle
 const rows = (s) => s.trim().split('\n').map((l) => l.split('|'))
 const signs = new Map(rows(SIGNS))
 const why = new Map(rows(WHY).map((r) => [r[0], { parts: r.length === 3 ? r[1].split(' ') : [...r[0]], text: r.at(-1) }]))
@@ -27,9 +28,6 @@ export function pieces(w) {
     return { zh, syls, de: gloss(zh) }
   })
 }
-/** Bestandteile eines einzelnen Zeichens, mit Rolle: sinn oder laut */
-export const strokesOf = (c) => gen.parts[c] ?? []
-
 /** Alle Kurswörter mit diesem Baustein */
 export const family = (zh) => WORDS.filter((w) => w.hanzi !== zh && w.hanzi.includes(zh))
 

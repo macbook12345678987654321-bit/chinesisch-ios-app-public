@@ -4,11 +4,9 @@ import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { promisify } from 'node:util'
-import { SIGNS } from '../js/content/blocks.js'
 import { DICT, LEVELS, levelOf, WORDS } from '../js/content/course.js'
 import { syllableOf } from '../js/lib/blocks.js'
 import { writeVersions } from './data-versions.js'
-import { COMPONENTS } from './components.js'
 import old from '../js/content/generated.js'
 
 const run = promisify(execFile)
@@ -89,38 +87,7 @@ for (const s of need) {
 
 const chars = [...new Set(WORDS.flatMap((w) => [...w.hanzi]))]
 const strokes = Object.fromEntries(chars.map((c) => [c, require(`hanzi-writer-data/${c}.json`)]))
-const mmh = new Map(
-  (await get(MMH, '.cache/mmh.txt'))
-    .toString()
-    .trim()
-    .split('\n')
-    .map((l) => {
-      const e = JSON.parse(l)
-      return [e.character, e]
-    }),
-)
-const signs = new Map(SIGNS.trim().split('\n').map((l) => l.split('|')))
-const gloss = (c) => COMPONENTS[c] ?? signs.get(c) ?? WORDS.find((w) => w.hanzi === c)?.de
-const unknown = new Set()
-const parts = {}
-for (const c of chars) {
-  const e = mmh.get(c)
-  if (!e) continue
-  const comps = [...e.decomposition].filter((x) => !/[\u2ff0-\u2fff？]/.test(x) && x !== c)
-  if (comps.length < 2 || comps.length > 3) continue
-  const et = e.etymology ?? {}
-  if (et.type === 'pictographic') continue // 日 ist das Bild einer Sonne, nicht 口 + 一
-  const out = comps.map((x) => ({
-    c: x,
-    de: gloss(x),
-    role: et.type === 'pictophonetic' ? (x === et.semantic ? 'sinn' : x === et.phonetic ? 'laut' : undefined) : undefined,
-    py: x === et.phonetic ? mmh.get(x)?.pinyin?.[0] : undefined,
-  }))
-  out.forEach((o) => {
-    if (!o.de && o.role !== 'laut') unknown.add(o.c)
-  })
-  if (out.every((o) => o.de || o.role === 'laut')) parts[c] = out
-}
+await get(MMH, '.cache/mmh.txt') // für build-shapes.js
 
 const save = (f, d) => {
   const s = JSON.stringify(d)
@@ -133,13 +100,11 @@ save('syllables.json', syls)
 save('strokes.json', strokes)
 writeFileSync(
   'js/content/generated.js',
-  '// Erzeugt von scripts/build-data.js, nicht von Hand ändern.\nexport default ' + JSON.stringify({ drill: DRILL.filter((b) => [1, 2, 3, 4].every((t) => syls[b + t])), voice2, synth, mute: [...new Set([...(old.mute ?? []), ...noSyl])], parts }, null, 1) + '\n',
+  '// Erzeugt von scripts/build-data.js, nicht von Hand ändern.\nexport default ' + JSON.stringify({ drill: DRILL.filter((b) => [1, 2, 3, 4].every((t) => syls[b + t])), voice2, synth, mute: [...new Set([...(old.mute ?? []), ...noSyl])] }, null, 1) + '\n',
 )
 writeVersions()
 console.log({
   zeichen: chars.length,
-  mitAufbau: Object.keys(parts).length,
   computerstimme: synth,
   silbenFehlen: noSyl,
-  ohneDeutsch: [...unknown].join(''),
 })

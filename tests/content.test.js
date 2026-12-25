@@ -4,6 +4,8 @@ import generated from '../js/content/generated.js'
 import { SIGNS, WHY } from '../js/content/blocks.js'
 import { bare, DICT, EXTRA, levelOf, LEVELS, NAME_WORDS, TALKS, UNITS, VOICES, WORDS } from '../js/content/course.js'
 import { blockRound, explain, FAMILIES, family, gloss, pieces, sounds, syllableOf } from '../js/lib/blocks.js'
+import shapes from '../js/content/shapes.js'
+import { hostOf, isRare, isSign, likeness, sign, signRound, SIGNS as SIGNS_ALL, syllable, usesOf } from '../js/lib/signs.js'
 import { buildOk, lesson, levelTest, listenRound, role, search, sentences, speakRound } from '../js/lib/exercises.js'
 import { contour } from '../js/lib/pitch.js'
 
@@ -174,6 +176,60 @@ describe('Wortbausteine', () => {
         for (const e of r) {
           expect(new Set(e.opts).size).toBe(4)
           expect(e.opts).toContain(e.w.de)
+        }
+      }
+  })
+})
+
+describe('Radikale und Klangteile', () => {
+  const chars = [...new Set(WORDS.flatMap((w) => [...w.hanzi]))]
+  it('zerlegen jedes Kurszeichen in bekannte Teile, ohne im Kreis zu laufen', () => {
+    for (const c of chars) expect(isSign(c) && sign(c).course, c).toBe(true)
+    const walk = (c, path) => {
+      expect(path.includes(c), `Kreis: ${path.join('')}${c}`).toBe(false)
+      expect(isSign(c), c).toBe(true)
+      expect(sign(c).de, c).toBeTruthy()
+      for (const p of sign(c).parts) expect('skbf'.includes(p.role), c).toBe(true), walk(p.c, [...path, c])
+    }
+    for (const c of SIGNS_ALL.keys()) walk(c, [])
+    expect([...SIGNS_ALL.values()].filter((x) => x.course && !x.text).map((x) => x.c)).toEqual([])
+  })
+  it('Klangteile haben eine Aussprache; Texte nutzen keine Zeichen, die Schriften fehlen', () => {
+    for (const x of SIGNS_ALL.values()) {
+      for (const p of x.parts) if ('kb'.includes(p.role)) expect(sign(p.c).syl, `${p.c} in ${x.c}`).toBeTruthy()
+      for (const p of x.parts) if (isRare(p.c)) expect(hostOf(p.c), `${p.c} in ${x.c}`).toBeTruthy()
+      expect([...x.text].filter(isRare).join(''), x.c).toBe('')
+      if (!x.course) expect(usesOf(x.c).length > 0 || [...SIGNS_ALL.values()].some((y) => y.parts.some((p) => p.c === x.c)), `unbenutzt: ${x.c}`).toBe(true)
+    }
+  })
+  it('jeder Strich gehört zu genau einem Teil', () => {
+    const strokes = json('strokes')
+    for (const c of chars) {
+      const n = sign(c).parts.length
+      expect(!!shapes[c], c).toBe(n > 0)
+      if (!n) continue
+      expect(shapes[c].length, c).toBe(strokes[c].strokes.length)
+      expect(new Set(shapes[c]).size, c).toBe(n)
+      expect(Math.max(...shapes[c]), c).toBe(n - 1)
+    }
+  })
+  it('vergleichen den Klang richtig', () => {
+    const s = (x) => syllable(x)
+    expect(syllable('lǜ')).toEqual({ base: 'lü', tone: 4 })
+    expect(likeness(s('qīng'), s('qīng'))).toBe('klingt gleich')
+    expect(likeness(s('mǎ'), s('mā'))).toBe('gleiche Silbe, anderer Ton')
+    expect(likeness(s('kě'), s('hé'))).toBe('reimt sich')
+    expect(likeness(s('dīng'), s('dǎ'))).toBe('gleicher Anlaut')
+  })
+  it('stellen eindeutige Übungsrunden zusammen', () => {
+    for (const l of LEVELS)
+      for (let i = 0; i < 40; i++) {
+        const r = signRound(l)
+        expect(r).toHaveLength(10)
+        for (const e of r) {
+          const right = e.t === 'part' ? e.opts.filter((o) => o.de === e.w.de) : e.t === 'role' ? e.opts.filter((o) => o.role === e.ask) : e.opts.filter((o) => o === e.right)
+          expect(right, e.w.c).toHaveLength(1)
+          if (e.t === 'theme') for (const o of e.opts) expect(o.parts.some((p) => p.c === e.w.c), `${e.w.c} in ${o.c}`).toBe(o === e.right)
         }
       }
   })

@@ -4,6 +4,7 @@
   --blue: #1b3a9e; --field: #1b3a9e; --onblue: #fff; --seal: #c8321f; --ok: #14693f;
   --okbg: #dff3e8; --nobg: #fde6e1; --t1: #c8321f; --t2: #9a5b00; --t3: #14693f;
   --t4: #1f4fd0; --t5: #525c80;
+  --sense: #0a6f6b; --sound: #a3298f; --both: #6b3fc9; --form: #8791b3; --formtext: #525c80;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -11,6 +12,7 @@
   --blue: #8ea6ff; --field: #1d2f7c; --onblue: #0c1330; --seal: #ff7a66; --ok: #6fd6a0;
   --okbg: #123a2b; --nobg: #4a1d1c; --t1: #ff8a78; --t2: #f2b950; --t3: #6fd6a0;
   --t4: #8fb0ff; --t5: #a9b3da;
+  --sense: #4fd8cc; --sound: #ff8fe3; --both: #bfa3ff; --form: #6f7cae; --formtext: #a9b3da;
   }
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -123,3 +125,18 @@ input:not([type=checkbox],[type=file]),textarea{width:100%;min-height:52px;borde
 .lvl{font-style:normal!important;color:var(--mute)!important;font-size:14px;white-space:nowrap}.find{margin:14px 0 8px}.tilezh{flex:none;font-size:26px;color:var(--blue);white-space:nowrap}
 .kin{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}.kin .zh{font-size:24px}.line.now>div{outline:2px solid var(--blue)}
 main>p.gapped{margin-bottom:16px}
+.glyph{display:inline-block;flex:none;text-align:center;line-height:1.1;vertical-align:middle}
+.g-x{fill:currentColor}.g-s{fill:var(--sense)}.g-k{fill:var(--sound)}.g-b{fill:var(--both)}.g-f{fill:var(--form)}.g-dim{fill:var(--mute);opacity:.38}
+.part-s{color:var(--sense)}.part-k{color:var(--sound)}.part-b{color:var(--both)}.part-f{color:var(--form)}
+.role{font-style:normal;font-size:13px;font-weight:600;line-height:1.2;border:1.5px solid;border-radius:8px;padding:3px 7px;white-space:nowrap}
+.r-s{color:var(--sense)}.r-k{color:var(--sound)}.r-b{color:var(--both)}.r-f{color:var(--formtext)}
+.bigsign{color:var(--ink)}.bigsign span{display:block}
+.tree{width:100%}.tree li>button,.tree li>div{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;background:none;text-align:left}
+.tree>li+li{border-top:1px solid var(--line)}.tree .what{flex:1;line-height:1.3}.tree .what b{font-weight:600}.tree .py{font-weight:500}
+.tree.sub{margin:0 0 6px 16px;padding-left:14px;width:auto;border-left:2px solid var(--line)}.tree.sub>li+li{border-top:0}.tree.sub li>button,.tree.sub li>div{min-height:44px;padding:2px 0;font-size:15px}
+.ana{align-items:stretch;gap:8px;padding:16px;margin-top:12px;display:flex;flex-direction:column;text-align:left}.ana .why{margin-top:4px}
+.anahead{display:flex;align-items:center;gap:16px;border:0;background:none;padding:0;text-align:left}.anahead>span:last-child{display:grid;gap:2px}.anahead .pinyin{font-size:24px;font-weight:600}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:12px}.signs button{width:100%;height:100%;min-height:112px;display:grid;justify-items:center;align-content:start;gap:2px;border:0;border-radius:16px;background:var(--panel);padding:10px 4px;text-align:center}.signs small{line-height:1.2;overflow-wrap:anywhere;hyphens:auto}.signs .py{font-weight:600;font-size:15px}
+.seg.tight button{padding:0 2px;font-size:15px}.lead{margin-top:12px}.signlist .entry{min-height:64px}.signlist .entry>:first-child{width:44px;text-align:center;flex:none}.mini{display:flex;gap:4px;margin-top:2px}
+.twins{margin-top:12px}.twins button{display:flex;align-items:center;justify-content:center;gap:8px}
+.optpart{display:block;text-align:center}.parts dd .why{margin:0;font-size:15px;color:var(--mute)}.parts dd>span{display:inline-flex;align-items:center;gap:6px}.parts dt{line-height:1;flex:none}

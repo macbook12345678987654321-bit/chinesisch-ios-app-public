@@ -8,9 +8,9 @@
 // Neue Dateien der App gehören in diese Liste. `npm test` meldet, wenn eine fehlt.
 const FILES = [
   './', 'sw.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'css/style.css', 'js/main.js',
-  'js/content/blocks.js', 'js/content/course.js', 'js/content/generated.js', 'js/content/questions.js', 'js/content/units.js', 'js/content/units2.js', 'js/content/units3.js', 'js/content/talks.js', 'js/content/voices.js',
-  'js/lib/audio.js', 'js/lib/blocks.js', 'js/lib/data.js', 'js/lib/exercises.js', 'js/lib/html.js', 'js/lib/mic.js', 'js/lib/offline.js', 'js/lib/pinyin.js', 'js/lib/pitch.js', 'js/lib/srs.js', 'js/lib/store.js',
-  'js/ui/App.js', 'js/ui/Blocks.js', 'js/ui/Course.js', 'js/ui/Options.js', 'js/ui/Practice.js', 'js/ui/Review.js', 'js/ui/Say.js', 'js/ui/Session.js', 'js/ui/Talks.js', 'js/ui/Tones.js', 'js/ui/Write.js', 'js/ui/bits.js',
+  'js/content/blocks.js', 'js/content/course.js', 'js/content/generated.js', 'js/content/questions.js', 'js/content/shapes.js', 'js/content/signs.js', 'js/content/units.js', 'js/content/units2.js', 'js/content/units3.js', 'js/content/talks.js', 'js/content/voices.js',
+  'js/lib/audio.js', 'js/lib/blocks.js', 'js/lib/data.js', 'js/lib/exercises.js', 'js/lib/html.js', 'js/lib/mic.js', 'js/lib/offline.js', 'js/lib/pinyin.js', 'js/lib/pitch.js', 'js/lib/signs.js', 'js/lib/srs.js', 'js/lib/store.js', 'js/lib/strokes.js',
+  'js/ui/App.js', 'js/ui/Blocks.js', 'js/ui/Course.js', 'js/ui/Options.js', 'js/ui/Practice.js', 'js/ui/Review.js', 'js/ui/Say.js', 'js/ui/Session.js', 'js/ui/Signs.js', 'js/ui/Talks.js', 'js/ui/Tones.js', 'js/ui/Write.js', 'js/ui/bits.js',
   'js/vendor/hanzi-writer.js', 'js/vendor/htm.js', 'js/vendor/preact-hooks.js', 'js/vendor/preact.js', 'js/vendor/ts-fsrs.js',
 ]
 const url = (path) => new URL(path, self.registration.scope).href

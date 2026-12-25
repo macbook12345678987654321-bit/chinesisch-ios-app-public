@@ -1,7 +1,6 @@
 import { html } from '../lib/html.js'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from '../vendor/preact-hooks.js'
 import { DICT, UNITS } from '../content/course.js'
-import gen from '../content/generated.js'
 import { playLines, playSentence, playWord, quiet, stop } from '../lib/audio.js'
 import { again, buildOk, hasRecording, lesson, sentences } from '../lib/exercises.js'
 import { explain } from '../lib/blocks.js'
@@ -10,21 +9,9 @@ import { learn } from '../lib/srs.js'
 import { countAnswer, dayKey, update } from '../lib/store.js'
 import { Say } from './Say.js'
 import { Pieces } from './Blocks.js'
+import { Brief, Glyph, PartGlyph, Story, Tree } from './Signs.js'
+import { sign } from '../lib/signs.js'
 import { go, Icon, Pinyin, Play, SpokenHint, ToneMark, TONE_NAMES, Zh } from './bits.js'
-
-const parts = gen.parts
-
-export function Parts({ w }) {
-  const list = [...new Set(w.hanzi)].filter((c) => parts[c])
-  if (!list.length) return null
-  return html`<dl class="parts">
-      ${list.map(
-        (c) =>
-          html`<div key=${c}><dt><${Zh}>${c}</${Zh}></dt>
-          <dd>${parts[c].map((p, i) => html`<span key=${i}><${Zh}>${p.c}</${Zh}> ${p.role === 'laut' ? `Laut ${p.py ?? ''}` : p.de}</span>`)}</dd></div>`,
-      )}
-    </dl>`
-}
 
 export function Progress({ value, max, onClose }) {
   return html`<div class="progress">
@@ -86,7 +73,7 @@ export function View({ ex, done }) {
         <p class="de">${w.de}</p>
         <${Play} word=${w} big />
         ${!hasRecording(w) && html`<p class="muted">Computerstimme</p>`}
-        ${explain(w.hanzi) ? html`<${Pieces} w=${w} />` : html`<${Parts} w=${w} />`}
+        ${explain(w.hanzi) && html`<${Pieces} w=${w} />`}<${Brief} zh=${w.hanzi} />
       </div>`
   } else if (ex.t === 'mean') {
     const { w } = ex
@@ -143,6 +130,18 @@ export function View({ ex, done }) {
         ${result && ex.t === 'block' && html`<p class="why">${explain(w.hanzi)}</p><${Play} word=${w} />`}
       </div>
       <${Options} opts=${ex.opts} chosen=${chosen} right=${(o) => o === right} render=${(o) => o} onPick=${(i) => choose(ex.opts[i] === right, right)(i)} />`
+  } else if (ex.t === 'part') {
+    const x = ex.w
+    body = html`<h2>Wofür steht dieses Teil?</h2><div class="card ask"><${PartGlyph} c=${x.c} role="s" size=${76} /><ul class="kin">${ex.show.map((u) => html`<li key=${u.c}><${Glyph} c=${u.c} only=${u.i} size=${54} /><small>${sign(u.c).de.split(/[;,(]/)[0].trim()}</small></li>`)}</ul>${result && html`<${Story} text=${x.text} />`}</div>
+      <${Options} opts=${ex.opts} chosen=${chosen} right=${(o) => o === x} render=${(o) => o.de} onPick=${(i) => choose(ex.opts[i] === x, x.de)(i)} />`
+  } else if (ex.t === 'role') {
+    const x = ex.w
+    body = html`<h2>${ex.ask === 'k' ? 'Welches Teil gibt den Klang?' : 'Welches Teil zeigt die Bedeutung?'}</h2><div class="card ask"><${Glyph} c=${x.c} size=${116} plain=${!result} />${x.syl && html`<p class="pinyin"><${Pinyin} syls=${[x.syl]} /></p>`}<p class="de">${x.de}</p>${result && html`<${Tree} c=${x.c} link=${false} deep=${2} /><${Story} text=${x.text} />`}</div>
+      <${Options} grid opts=${ex.opts} chosen=${chosen} name=${(o) => sign(o.c).de} right=${(o) => o === ex.right} render=${(o) => html`<span class="optpart"><${PartGlyph} c=${o.c} host=${x.c} i=${x.parts.indexOf(o)} size=${44} /></span>`} onPick=${(i) => choose(ex.opts[i] === ex.right, sign(ex.right.c).de)(i)} />`
+  } else if (ex.t === 'theme') {
+    const x = ex.w
+    body = html`<h2>Wo steckt „${x.de}“ drin?</h2><div class="card ask"><p class="muted">Ein Zeichen enthält dieses Teil als Bedeutung:</p><${PartGlyph} c=${x.c} role="s" size=${76} />${result && html`<p><${Zh}>${ex.right.c}</${Zh}> ${ex.right.syl && html`<${Pinyin} syls=${[ex.right.syl]} />`}: ${ex.right.de}</p><${Story} text=${ex.right.text} />`}</div>
+      <${Options} grid opts=${ex.opts} chosen=${chosen} right=${(o) => o === ex.right} name=${(o) => o.c} render=${(o) => html`<span class="optpart"><${Glyph} c=${o.c} size=${52} plain=${!result} /></span>`} onPick=${(i) => choose(ex.opts[i] === ex.right, ex.right.c)(i)} />`
   } else if (ex.t === 'dialog') {
     const right = ex.q.opts[0]
     body = html`<h2>Hör zu und antworte</h2><div class="card ask">

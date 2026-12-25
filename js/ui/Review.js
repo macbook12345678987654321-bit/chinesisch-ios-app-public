@@ -6,7 +6,8 @@ import { check } from '../lib/pinyin.js'
 import { dueCards, preview, Rating, review } from '../lib/srs.js'
 import { countAnswer, getState, update } from '../lib/store.js'
 import { go, Pinyin, Play, SpokenHint, Zh } from './bits.js'
-import { Parts, Progress, TypeBox } from './Session.js'
+import { Progress, TypeBox } from './Session.js'
+import { Brief } from './Signs.js'
 
 const ASK = { r: 'Lies laut und übersetze', l: 'Hör zu und übersetze', p: 'Schreib es in Pinyin' }
 const days = (n) => (n === 1 ? '1 Tag' : n < 60 ? `${n} Tage` : `${Math.round(n / 30)} Monate`)
@@ -63,7 +64,7 @@ export function Review() {
           ${
             open &&
             html`<p class="pinyin"><${Pinyin} syls=${w.syls} /></p><${SpokenHint} w=${w} />${c.skill !== 'p' && html`<p class="de">${w.de}</p>`}<${Play} word=${w} />
-            ${c.skill === 'l' && twins.length > 0 && html`<p class="muted">Klingt gleich: ${twins.map((t) => `${t.hanzi} ${t.de}`).join('; ')}</p>`}<${Parts} w=${w} />`
+            ${c.skill === 'l' && twins.length > 0 && html`<p class="muted">Klingt gleich: ${twins.map((t) => `${t.hanzi} ${t.de}`).join('; ')}</p>`}<${Brief} zh=${w.hanzi} />`
           }
         </div>
         ${

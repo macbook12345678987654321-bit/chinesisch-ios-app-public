@@ -5,7 +5,7 @@ import { search } from '../lib/exercises.js'
 import { Rating, review } from '../lib/srs.js'
 import { update, useStore } from '../lib/store.js'
 import { go, Icon, Pinyin, Play, Sentence, SpokenHint, Top, Zh } from './bits.js'
-import { Parts } from './Session.js'
+import { Brief } from './Signs.js'
 
 const steps = (u) => u.lessons.length + 1
 const doneOf = (u, s) => Array.from({ length: steps(u) }, (_, i) => !!s.lessons[`${u.no}-${i + 1}`])
@@ -99,7 +99,7 @@ export function Words() {
         return html`<li key=${w.hanzi} class=${open === w.hanzi ? 'open' : ''}><${Play} word=${w} /><button type="button" class="entry" aria-expanded=${open === w.hanzi} onClick=${() => setOpen(open === w.hanzi ? null : w.hanzi)}><${Zh}>${w.hanzi}</${Zh}><span><${Pinyin} syls=${w.syls} /><small>${w.de}</small></span>${card && html`<${Icon} n="check" size=${18} />`}</button>
           ${
             open === w.hanzi &&
-            html`<div class="more"><${SpokenHint} w=${w} /><${Parts} w=${w} />
+            html`<div class="more"><${SpokenHint} w=${w} /><${Brief} zh=${w.hanzi} />
             <p class="muted">HSK ${levelOf(w)}, Einheit ${w.unit}${card && ` · nächste Wiederholung ${new Date(card.due).toLocaleDateString('de-DE')}`}${!w.hsk && ' · Zusatzwort'}</p>
             <div class="row"><button type="button" onClick=${() => go(`baustein-${encodeURIComponent(w.hanzi)}`)}>Bausteine</button><button type="button" onClick=${() => go(`schreiben-${encodeURIComponent([...w.hanzi][0])}`)}>Schreiben</button>${!card && html`<button type="button" onClick=${() => update((s) => ({ cards: review(review(s.cards, `r:${w.hanzi}`, Rating.Good), `l:${w.hanzi}`, Rating.Good) }))}>Kenne ich schon</button>`}</div></div>`
           }

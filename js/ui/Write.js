@@ -3,21 +3,9 @@ import HanziWriter from '../vendor/hanzi-writer.js'
 import { useEffect, useRef, useState } from '../vendor/preact-hooks.js'
 import { WORDS } from '../content/course.js'
 import { playWord, quiet } from '../lib/audio.js'
-import { dataUrl } from '../lib/data.js'
+import { strokes } from '../lib/strokes.js'
 import { countAnswer, useStore } from '../lib/store.js'
 import { Icon, Pinyin, Play, Top, Zh } from './bits.js'
-
-let data = null
-const strokes = () =>
-  (data ??= fetch(dataUrl('strokes'))
-    .then((r) => {
-      if (!r.ok) throw new Error(String(r.status))
-      return r.json()
-    })
-    .catch((e) => {
-      data = null
-      throw e
-    }))
 
 const ALL = (() => {
   const m = new Map()

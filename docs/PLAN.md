@@ -34,7 +34,7 @@ Bewusst ohne Build-Schritt: Was im Repo liegt, läuft direkt im Browser.
 ## Gespräche und Wortbausteine
 
 - **Gespräche** setzen die Wörter bis HSK 2 voraus. Alles andere zeigt die App vorher als neues Wort, ein Test erzwingt das. Ein Gespräch ist eine einzige Tonspur, damit das iPhone zwischen den Sätzen nichts abbricht.
-- **Wortbausteine** zerlegen zuerst in bekannte Wörter (电影院 = 电影 + 院), dann in Zeichen, dann in Sinn- und Lautteil. Die Wortfamilie zeigt, wo ein Teil wiederkehrt.
+- **Wortbausteine** zerlegen zuerst in bekannte Wörter (电影院 = 电影 + 院), dann in Zeichen, dann in Teile für Bedeutung, Klang oder bloße Form, bei Bedarf noch tiefer. Die Erklärungen trennen Herkunft und Merkhilfe. Die Wortfamilie zeigt, wo ein Teil wiederkehrt.
 
 ## Als Nächstes
 
