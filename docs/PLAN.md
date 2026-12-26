@@ -34,6 +34,7 @@ Bewusst ohne Build-Schritt: Was im Repo liegt, läuft direkt im Browser.
 ## Gespräche und Wortbausteine
 
 - **Gespräche** setzen die Wörter bis HSK 2 voraus. Alles andere zeigt die App vorher als neues Wort, ein Test erzwingt das. Ein Gespräch ist eine einzige Tonspur, damit das iPhone zwischen den Sätzen nichts abbricht.
+- **Aufbau lernen** geht den Kurs in Reihenfolge durch: Zeichen vorstellen, sofort nach der Bedeutung fragen, am Ende aus den Teilen das Zeichen und aus den Zeichen das Wort bauen. Falsches kommt noch einmal. Der Stand liegt unter `lessons` (`z:好`, `w:你好`) und damit in jeder Sicherung.
 - **Wortbausteine** zerlegen zuerst in bekannte Wörter (电影院 = 电影 + 院), dann in Zeichen, dann in Teile für Bedeutung, Klang oder bloße Form, bei Bedarf noch tiefer. Die Erklärungen trennen Herkunft und Merkhilfe. Die Wortfamilie zeigt, wo ein Teil wiederkehrt.
 
 ## Als Nächstes

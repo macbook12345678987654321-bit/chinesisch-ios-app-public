@@ -6,6 +6,7 @@ import { bare, DICT, EXTRA, levelOf, LEVELS, NAME_WORDS, TALKS, UNITS, VOICES, W
 import { blockRound, explain, FAMILIES, family, gloss, pieces, sounds, syllableOf } from '../js/lib/blocks.js'
 import shapes from '../js/content/shapes.js'
 import { hostOf, isRare, isSign, likeness, sign, signRound, SIGNS as SIGNS_ALL, syllable, usesOf } from '../js/lib/signs.js'
+import { clash, learnRound, marked, nextSteps, oldRound, oldSteps, ready, signsAt, wordsAt } from '../js/lib/learn.js'
 import { buildOk, lesson, levelTest, listenRound, role, search, sentences, speakRound } from '../js/lib/exercises.js'
 import { contour } from '../js/lib/pitch.js'
 
@@ -232,6 +233,45 @@ describe('Radikale und Klangteile', () => {
           if (e.t === 'theme') for (const o of e.opts) expect(o.parts.some((p) => p.c === e.w.c), `${e.w.c} in ${o.c}`).toBe(o === e.right)
         }
       }
+  })
+})
+
+describe('Aufbau lernen', () => {
+  const solvable = (e) => {
+    if (e.t === 'sign' || e.t === 'intro') return
+    if (e.t === 'join') {
+      const rest = [...e.tiles]
+      for (const c of e.w.hanzi) { const i = rest.indexOf(c); expect(i >= 0, `${c} fehlt für ${e.w.hanzi}`).toBe(true); rest.splice(i, 1) }
+      return expect(rest.length >= 2, e.w.hanzi).toBe(true)
+    }
+    expect(e.opts.length, `${e.t} ${e.w.hanzi}`).toBe(4)
+    const text = (o) => o.de ?? o
+    expect(e.opts.filter((o) => text(o) === e.w.de), `${e.t} ${e.w.hanzi}`).toHaveLength(1)
+    if (e.t === 'gist') for (const o of e.opts) if (o.c !== e.w.c) expect(clash(o.de, e.w.de), `${o.c} und ${e.w.c}`).toBe(false)
+  }
+  for (const mode of ['z', 'w', 'zw'])
+    it(`führt mit „${mode}“ in jeder Stufe bis zum Ende`, () => {
+      for (const l of LEVELS) {
+        let done = {}, rounds = 0
+        for (let steps; (steps = nextSteps(l, mode, done)).length; ) {
+          expect(++rounds < 400).toBe(true)
+          learnRound(steps, l).forEach(solvable)
+          for (const x of steps) {
+            if (x.w && mode === 'zw') for (const c of x.w.hanzi) expect(!!done[`z:${c}`], `${c} vor ${x.w.hanzi}`).toBe(true)
+            done = marked(done, [x], '2026-12-26')
+          }
+        }
+        if (mode !== 'w') for (const x of signsAt(l)) expect(!!done[`z:${x.c}`], x.c).toBe(true)
+        if (mode !== 'z') for (const x of wordsAt(l)) expect(!!done[`w:${x.w.hanzi}`], x.w.hanzi).toBe(true)
+        const old = oldSteps(l, mode, done)
+        expect(old).toHaveLength(10)
+        oldRound(old, l).forEach(solvable)
+      }
+    })
+  it('bietet nach 你 und 好 das Wort 你好 an', () => {
+    expect(ready(1, {})).toHaveLength(0)
+    expect(ready(1, { 'z:你': 'x', 'z:好': 'x' }).map((x) => x.w.hanzi)).toEqual(['你好'])
+    expect(nextSteps(1, 'zw', {}).slice(0, 3).map((x) => x.c ?? x.w.hanzi)).toEqual(['你', '好', '你好'])
   })
 })
 

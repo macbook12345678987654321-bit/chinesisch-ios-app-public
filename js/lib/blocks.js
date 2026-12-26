@@ -67,7 +67,7 @@ export const FAMILIES = [...new Set(long.flatMap((w) => [...w.hanzi]))]
   .filter((f) => f.words.length >= 3)
   .sort((a, b) => b.words.length - a.words.length)
 
-const four = (right, pool, text) => {
+export const four = (right, pool, text) => {
   const out = [right],
     seen = new Set([text(right)])
   for (const x of shuffle(pool)) {

@@ -222,7 +222,8 @@ export function toneQuestion(mode, conf) {
 export function again(ex) {
   if (ex.t === 'mean' || ex.t === 'hear') return { ...ex, opts: shuffle(ex.opts) }
   if (ex.t === 'sense') return { ...ex, opts: shuffle(ex.opts) }
-  if (ex.t === 'build') return { ...ex, tiles: shuffle(ex.tiles) }
+  if (['gist', 'make', 'block'].includes(ex.t)) return { ...ex, opts: shuffle(ex.opts) }
+  if (ex.t === 'build' || ex.t === 'join') return { ...ex, tiles: shuffle(ex.tiles) }
   return ex
 }
 

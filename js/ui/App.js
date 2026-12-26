@@ -14,6 +14,7 @@ import { Block, Blocks } from './Blocks.js'
 import { Dialogs, dialogKey, doneDialog, doneTalk, doneTest, reached, Round, talkKey } from './Practice.js'
 import { Options } from './Options.js'
 import { Review } from './Review.js'
+import { Learn, LearnRound } from './Learn.js'
 import { Lesson } from './Session.js'
 import { Speak, ToneDrill, Tones } from './Tones.js'
 import { Talk, Talks } from './Talks.js'
@@ -122,13 +123,14 @@ export function App() {
   const part = talk && [...new Set(talk.dialog.map((l) => l.who))][no]
   if (name === 'gespraechsrolle' && part)
     return html`<${Round} key=${route} title=${`${talk.title}: ${part}`} back=${`gespraech-${talk.no}`} make=${() => role(talk, part)} />`
+  if (name === 'aufbaurunde' && LEVELS.includes(Number(a)) && (b === 'neu' || b === 'alt')) return html`<${LearnRound} key=${route} level=${Number(a)} what=${b} />`
   if (name === 'zeichenrunde' && LEVELS.includes(Number(a)))
     return html`<${Round} key=${route} title=${`Radikale und Klang HSK ${a}`} back="bausteine" make=${() => signRound(Number(a))} />`
   if (name === 'bausteinrunde' && LEVELS.includes(Number(a)))
     return html`<${Round} key=${route} title=${`Wortbausteine HSK ${a}`} back="bausteine" make=${() => blockRound(Number(a), levelOf)} />`
   if (name === 'test' && LEVELS.includes(Number(a)))
     return html`<${Round} key=${route} title=${`Stufentest HSK ${a}`} back="toene" make=${() => levelTest(Number(a))} onDone=${doneTest(Number(a))} />`
-  const page = name === 'dialoge' ? html`<${Dialogs} />` : name === 'gespraeche' ? html`<${Talks} />` : name === 'gespraech' && talk ? html`<${Talk} key=${route} no=${talk.no} />` : name === 'bausteine' ? html`<${Blocks} />` : name === 'baustein' && a && (isSign(a) || gloss(a)) ? html`<${Block} key=${route} zh=${a} />` : null
+  const page = name === 'dialoge' ? html`<${Dialogs} />` : name === 'gespraeche' ? html`<${Talks} />` : name === 'gespraech' && talk ? html`<${Talk} key=${route} no=${talk.no} />` : name === 'aufbau' ? html`<${Learn} />` : name === 'bausteine' ? html`<${Blocks} />` : name === 'baustein' && a && (isSign(a) || gloss(a)) ? html`<${Block} key=${route} zh=${a} />` : null
   const tab = name === 'einheit' ? 'kurs' : page ? 'toene' : name
   return html`
       ${tab === 'kurs' ? (u ? html`<${UnitPage} key=${u.no} no=${u.no} />` : html`<${Course} />`) : page ?? (tab === 'toene' ? html`<${Tones} />` : tab === 'schreiben' ? html`<${Write} key=${a} start=${a} />` : tab === 'woerter' ? html`<${Words} />` : tab === 'optionen' ? html`<${Options} />` : html`<${Home} />`)}

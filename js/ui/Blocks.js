@@ -1,12 +1,11 @@
 import { html } from '../lib/html.js'
 import { useState } from '../vendor/preact-hooks.js'
 import { DICT, levelOf, LEVELS, UNITS, WORDS } from '../content/course.js'
-import { playKey, quiet } from '../lib/audio.js'
-import { explain, FAMILIES, family, gloss, pieces, sounds, syllableOf } from '../lib/blocks.js'
+import { explain, FAMILIES, family, gloss, pieces, sounds } from '../lib/blocks.js'
 import { isSign, levelOfSign, RADICALS, sign, SOUNDS } from '../lib/signs.js'
 import { search } from '../lib/exercises.js'
 import { getState, useStore } from '../lib/store.js'
-import { Anatomy, Glyph, open, PartGlyph, Story, Tree, Twins, Uses } from './Signs.js'
+import { Anatomy, Glyph, open, PartGlyph, SignPlay, Story, Tree, Twins, Uses } from './Signs.js'
 import { go, Icon, Pinyin, Play, ToneMark, Top, TONE_NAMES, Zh } from './bits.js'
 
 /** Die Teile eines Worts nebeneinander, jeder mit Aussprache und Bedeutung */
@@ -21,7 +20,7 @@ export function Pieces({ w, link }) {
 const WordRow = ({ w }) =>
   html`<li><${Play} word=${w} /><button type="button" class="entry" onClick=${() => open(w.hanzi)}><${Zh}>${w.hanzi}</${Zh}><span><${Pinyin} syls=${w.syls} /><small>${w.de}</small></span><em class="lvl">HSK ${levelOf(w)}</em></button></li>`
 
-const levelNow = () => {
+export const levelNow = () => {
   const n = Math.max(0, ...Object.keys(getState().lessons).map((k) => Number(k.split('-')[0]) || 0))
   return UNITS[Math.min(n, UNITS.length) - 1]?.level ?? 1
 }
@@ -68,8 +67,7 @@ export function Block({ zh }) {
     x = [...zh].length === 1 ? sign(zh) : null,
     part = x && !x.course,
     ways = part ? (x.syl ? [[x.syl]] : []) : sounds(zh),
-    de = part ? x.de : x ? gloss(zh) : (w?.de ?? gloss(zh)),
-    voice = !part && x && syllableOf(zh)
+    de = part ? x.de : x ? gloss(zh) : (w?.de ?? gloss(zh))
   // Jedes Zeichen des Worts einmal, mit der Aussprache aus diesem Wort
   const chars = x ? [] : [...new Set(zh)].filter(isSign)
   const sylOf = (c) => { const i = [...zh].indexOf(c); return w && [...zh].length === w.syls.length ? w.syls[i] : undefined }
@@ -81,7 +79,7 @@ export function Block({ zh }) {
         ${x && !part && !says(de, x.de) && html`<p class="muted">Als Bauteil: ${x.de}</p>`}
         ${x?.form && html`<p class="muted">${x.form}</p>`}
         ${x && w && !says(de, w.de) && html`<p class="muted">Allein als Wort: ${w.de}</p>`}
-        ${w ? html`<${Play} word=${w} big />` : voice && html`<button type="button" class="play big" aria-label="Anhören" onClick=${() => quiet(playKey('syllables', voice))}><${Icon} n="play" size=${34} /></button>`}
+        ${w ? html`<${Play} word=${w} big />` : x && !part && html`<${SignPlay} c=${zh} big />`}
         ${x && !part && ways[0] && html`<p class="toneline">${ways.map((s, i) => html`<span key=${i}><${ToneMark} tone=${s[0].tone} size=${26} /> Ton ${s[0].tone}, ${TONE_NAMES[s[0].tone]}</span>`)}</p>`}
         ${w && !w.name && !w.talk && html`<p class="muted">HSK ${levelOf(w)}, Einheit ${w.unit}</p>`}
       </div>

@@ -7,10 +7,11 @@ import { useEffect, useState } from '../vendor/preact-hooks.js'
  *   lessons    { '3-2': '2026-12-25' }   Einheit-Lektion -> Datum
  *   confusion  { '2>3': 4 }              gehörter > geantworteter Ton -> Anzahl
  *   days       { '2026-12-25': 40 }      Antworten je Tag
- *   settings   { pinyin: 'immer' | 'tippen', colors: true }
+ *                                        dazu 'z:好' und 'w:你好' aus „Aufbau lernen“ (js/lib/learn.js)
+ *   settings   { pinyin: 'immer' | 'tippen', colors: true, build: 'z' | 'w' | 'zw' }
  *   backup     '2026-12-25' oder ''      letzte Sicherung
  */
-const empty = () => ({ v: 1, cards: {}, lessons: {}, confusion: {}, days: {}, settings: { pinyin: 'immer', colors: true }, backup: '' })
+const empty = () => ({ v: 1, cards: {}, lessons: {}, confusion: {}, days: {}, settings: { pinyin: 'immer', colors: true, build: 'z' }, backup: '' })
 
 const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x)
 
@@ -23,7 +24,7 @@ function checked(d) {
   const s = isObj(d.settings) ? d.settings : {}
   return {
     ...e, cards, lessons, confusion, days,
-    settings: { pinyin: s.pinyin === 'tippen' ? 'tippen' : 'immer', colors: s.colors !== false },
+    settings: { pinyin: s.pinyin === 'tippen' ? 'tippen' : 'immer', colors: s.colors !== false, build: ['z', 'w', 'zw'].includes(s.build) ? s.build : 'z' },
     backup: typeof d.backup === 'string' ? d.backup : '',
   }
 }

@@ -140,3 +140,7 @@ main>p.gapped{margin-bottom:16px}
 .seg.tight button{padding:0 2px;font-size:15px}.lead{margin-top:12px}.signlist .entry{min-height:64px}.signlist .entry>:first-child{width:44px;text-align:center;flex:none}.mini{display:flex;gap:4px;margin-top:2px}
 .twins{margin-top:12px}.twins button{display:flex;align-items:center;justify-content:center;gap:8px}
 .optpart{display:block;text-align:center}.parts dd .why{margin:0;font-size:15px;color:var(--mute)}.parts dd>span{display:inline-flex;align-items:center;gap:6px}.parts dt{line-height:1;flex:none}
+.picks b{display:block;font-weight:600}.picks small{font-size:16px}.picks label{padding:8px 0}.picks+.muted{margin:12px 0 14px}
+.learnnext{display:grid;gap:2px;justify-items:center;padding:12px}.nextup{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;font-size:20px;font-weight:400}.nextup .zh{white-space:nowrap}.picked{margin-top:18px}
+.chars .got{background:var(--okbg);color:var(--ok);position:relative}.chars .got::after{content:"✓";position:absolute;right:5px;top:2px;font-size:13px;font-weight:700}.gotmark{color:var(--ok);flex:none!important;margin-left:auto}
+.built{width:100%;text-align:left;border-top:1px solid var(--line);padding-top:6px;display:grid;gap:8px}.foot .second{width:100%;margin-top:8px;border:0;border-radius:14px;min-height:50px;font-weight:600;background:var(--panel);color:var(--blue)}

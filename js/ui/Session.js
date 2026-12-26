@@ -4,12 +4,13 @@ import { DICT, UNITS } from '../content/course.js'
 import { playLines, playSentence, playWord, quiet, stop } from '../lib/audio.js'
 import { again, buildOk, hasRecording, lesson, sentences } from '../lib/exercises.js'
 import { explain } from '../lib/blocks.js'
+import { tells } from '../lib/learn.js'
 import { check } from '../lib/pinyin.js'
 import { learn } from '../lib/srs.js'
 import { countAnswer, dayKey, update } from '../lib/store.js'
 import { Say } from './Say.js'
 import { Pieces } from './Blocks.js'
-import { Brief, Glyph, PartGlyph, Story, Tree } from './Signs.js'
+import { Brief, Glyph, hearSign, PartGlyph, SignPlay, Story, Tree } from './Signs.js'
 import { sign } from '../lib/signs.js'
 import { go, Icon, Pinyin, Play, SpokenHint, ToneMark, TONE_NAMES, Zh } from './bits.js'
 
@@ -28,6 +29,17 @@ function Options({ opts, right, chosen, onPick, render, name, grid }) {
       )}
     </div>`
 }
+/** Bausteine antippen, um sie der Reihe nach zu legen; tiles: Nummern der gelegten */
+const TileRow = ({ label, list, tiles, setTiles, off }) =>
+  html`<div class="answer" aria-label=${label}>${tiles.map((i) => html`<button type="button" key=${i} disabled=${off} onClick=${() => setTiles(tiles.filter((x) => x !== i))}><${Zh}>${list[i]}</${Zh}></button>`)}</div>
+      <div class="tiles">${list.map(
+        (t, i) =>
+          html`<button type="button" key=${i} disabled=${off || tiles.includes(i)} onClick=${() => {
+            setTiles([...tiles, i])
+            const w = DICT.get(t)
+            if (w) quiet(playWord(w))
+          }}><${Zh}>${t}</${Zh}></button>`,
+      )}</div>`
 export const ToneOption = ({ tones }) =>
   html`<span class="toneopt"><span>${tones.map((t, i) => html`<${ToneMark} key=${i} tone=${t} />`)}</span><small>${tones.map((t) => TONE_NAMES[t]).join(' · ')}</small></span>`
 export const toneLabel = (t) => t.map((x) => TONE_NAMES[x]).join(', dann ')
@@ -46,6 +58,7 @@ export function View({ ex, done }) {
 
   useEffect(() => {
     if (ex.t === 'intro' || ex.t === 'hear' || ex.t === 'tone' || ex.t === 'mean') quiet(playWord(ex.w))
+    if (ex.t === 'sign' || ex.t === 'gist') quiet(hearSign(ex.w.c)?.() ?? Promise.resolve())
     if (ex.t === 'sense') quiet(hearS(ex.s))
     if (ex.t === 'dialog') quiet(playLines(ex.lines, 1, setLine))
   }, [ex])
@@ -62,6 +75,7 @@ export function View({ ex, done }) {
     finish(ok, ok ? undefined : right)
   }
 
+  const introOnly = ex.t === 'intro' || ex.t === 'sign'
   let body
   if (ex.t === 'intro') {
     const w = ex.w
@@ -75,6 +89,42 @@ export function View({ ex, done }) {
         ${!hasRecording(w) && html`<p class="muted">Computerstimme</p>`}
         ${explain(w.hanzi) && html`<${Pieces} w=${w} />`}<${Brief} zh=${w.hanzi} />
       </div>`
+  } else if (ex.t === 'sign') {
+    const { w } = ex, x = sign(w.c)
+    body = html`<div class="card intro">
+        <p class="hint">Neues Zeichen</p>
+        <${Glyph} c=${w.c} size=${112} />
+        ${w.syls.length > 0 && html`<p class="pinyin"><${Pinyin} syls=${w.syls} /></p>`}
+        <p class="de">${w.de}</p>
+        <${SignPlay} c=${w.c} big />
+        <div class="built">${x.parts.length > 0 && html`<${Tree} c=${w.c} link=${false} />`}<${Story} text=${x.text} /></div>
+      </div>`
+  } else if (ex.t === 'gist') {
+    const { w } = ex
+    body = html`<h2>Was bedeutet dieses Zeichen?</h2><div class="card ask"><${Glyph} c=${w.c} size=${96} plain=${!result} />${result && html`${w.syls.length > 0 && html`<p class="pinyin"><${Pinyin} syls=${w.syls} /></p>`}<${Story} text=${sign(w.c).text} />`}<${SignPlay} c=${w.c} /></div>
+      <${Options} opts=${ex.opts} chosen=${chosen} right=${(o) => o.c === w.c} render=${(o) => o.de} onPick=${(i) => choose(ex.opts[i].c === w.c, w.de)(i)} />`
+  } else if (ex.t === 'make') {
+    const { w } = ex, x = sign(w.c), ask = tells(w.c)
+    const name = html`<p>${w.syls.length > 0 && html`<${Pinyin} syls=${w.syls} />`} ${w.de}</p>`
+    body = html`<h2>${ask ? 'Welches Zeichen entsteht daraus?' : 'Welches Zeichen ist das?'}</h2><div class="card ask">
+        ${ask ? html`<div class="pieces">${x.parts.map((p, i) => html`<div key=${i}><${PartGlyph} c=${p.c} host=${w.c} i=${i} role=${p.role} size=${38} />${p.role === 'k' ? html`<span class="py"><${Pinyin} syls=${[sign(p.c).syl]} /></span><small>Klang</small>` : html`<small>${p.role === 'f' ? 'nur Form' : sign(p.c).de}</small>`}</div>`)}</div>` : html`<div class="prompt">${name}</div>`}
+        ${result && html`${ask && name}<${Story} text=${x.text} />`}
+      </div>
+      <${Options} grid opts=${ex.opts} chosen=${chosen} right=${(o) => o.c === w.c} name=${(o) => o.c} render=${(o) => html`<span class="optpart"><${Glyph} c=${o.c} size=${52} plain=${!result} /></span>`} onPick=${(i) => {
+        quiet(hearSign(w.c)?.() ?? Promise.resolve())
+        choose(ex.opts[i].c === w.c, html`<${Zh}>${w.c}</${Zh}>`)(i)
+      }} />`
+  } else if (ex.t === 'join') {
+    const { w } = ex
+    body = html`<h2>Setz das Wort zusammen</h2><div class="card ask"><p class="de">${w.de}</p><p class="pinyin"><${Pinyin} syls=${w.syls} /></p>${result && html`<${Pieces} w=${w} />`}</div>
+      <${TileRow} label="Dein Wort" list=${ex.tiles} tiles=${tiles} setTiles=${setTiles} off=${!!result} />
+      ${
+        !result &&
+        html`<button type="button" class="primary" disabled=${!tiles.length} onClick=${() => {
+          quiet(playWord(w))
+          finish(tiles.map((i) => ex.tiles[i]).join('') === w.hanzi, html`<${Zh}>${w.hanzi}</${Zh}>`)
+        }}>Prüfen</button>`
+      }`
   } else if (ex.t === 'mean') {
     const { w } = ex
     body = html`<h2>Was heißt das?</h2><div class="card ask"><p class="hanzi"><${Zh}>${w.hanzi}</${Zh}></p>${result && html`<p class="pinyin"><${Pinyin} syls=${w.syls} /></p>`}<${Play} word=${w} /></div>
@@ -99,15 +149,7 @@ export function View({ ex, done }) {
   } else if (ex.t === 'build') {
     const { s } = ex
     body = html`<h2>Bau den Satz</h2><p class="prompt">${s.de}</p>
-      <div class="answer" aria-label="Dein Satz">${tiles.map((i) => html`<button type="button" key=${i} disabled=${!!result} onClick=${() => setTiles(tiles.filter((x) => x !== i))}><${Zh}>${ex.tiles[i]}</${Zh}></button>`)}</div>
-      <div class="tiles">${ex.tiles.map(
-        (t, i) =>
-          html`<button type="button" key=${i} disabled=${!!result || tiles.includes(i)} onClick=${() => {
-            setTiles([...tiles, i])
-            const w = DICT.get(t)
-            if (w) quiet(playWord(w))
-          }}><${Zh}>${t}</${Zh}></button>`,
-      )}</div>
+      <${TileRow} label="Dein Satz" list=${ex.tiles} tiles=${tiles} setTiles=${setTiles} off=${!!result} />
       ${
         !result &&
         html`<button type="button" class="primary" disabled=${!tiles.length} onClick=${() => {
@@ -159,8 +201,8 @@ export function View({ ex, done }) {
   }
 
   return html`
-      <div class=${result || ex.t === 'intro' ? 'stage' : 'stage room'}>${body}</div>
-      ${ex.t === 'intro' && html`<footer class="foot"><button type="button" class="primary" onClick=${() => done(true)}>Weiter</button></footer>`}
+      <div class=${result || introOnly ? 'stage' : 'stage room'}>${body}</div>
+      ${introOnly && html`<footer class="foot"><button type="button" class="primary" onClick=${() => done(true)}>Weiter</button></footer>`}
       ${
         result &&
         html`<footer class=${result.ok ? 'foot row1 ok' : 'foot row1 bad'}>
@@ -182,16 +224,14 @@ export function TypeBox({ text, setText, submit, disabled }) {
     </form>`
 }
 
-export function Lesson({ unit, no }) {
-  const u = UNITS[unit - 1],
-    isWords = no <= u.lessons.length
-  const [queue, setQueue] = useState(() => (isWords ? lesson(u, no) : sentences(u)))
+/** Lernrunde: Falsches kommt am Ende noch einmal. children(missed) zeichnet den Schluss. */
+export function Run({ make, back, what, onDone, children }) {
+  const [queue, setQueue] = useState(make)
   const total = useMemo(() => queue.length, [])
   const [pos, setPos] = useState(0)
   const missed = useRef(new Set())
   const saved = useRef(false)
   const [leaving, setLeaving] = useState(false)
-  const back = `einheit-${unit}`
   useEffect(() => stop, [])
 
   const finished = pos >= queue.length
@@ -199,36 +239,42 @@ export function Lesson({ unit, no }) {
   useLayoutEffect(() => {
     if (!finished || saved.current) return
     saved.current = true
-    update((s) => ({
-      lessons: { ...s.lessons, [`${unit}-${no}`]: dayKey() },
-      cards: isWords ? u.lessons[no - 1].reduce((c, w) => learn(c, w.hanzi, !missed.current.has(w.hanzi)), s.cards) : s.cards,
-    }))
+    onDone(missed.current)
   }, [finished])
 
-  if (finished) {
-    const ws = isWords ? u.lessons[no - 1] : []
-    const nextNo = no <= u.lessons.length ? `lektion-${unit}-${no + 1}` : unit < UNITS.length ? `einheit-${unit + 1}` : 'heute'
-    return html`<div class="session"><div class="stage done">
-        <div class="seal" aria-hidden="true"><${Zh}>好</${Zh}></div>
-        <h2>${isWords ? `${ws.length} Wörter gelernt` : 'Einheit geschafft'}</h2>
-        <p class="muted">${isWords ? 'Du siehst sie in den nächsten Tagen in der Wiederholung wieder.' : 'Hör als Nächstes den Dialog der Einheit. Du kennst jetzt jedes Wort darin.'}</p>
-        <ul class="list">${ws.map((w) => html`<li key=${w.hanzi}><${Play} word=${w} /><${Zh}>${w.hanzi}</${Zh}><span><${Pinyin} syls=${w.syls} /><small>${w.de}</small></span>${missed.current.has(w.hanzi) && html`<em>üben</em>`}</li>`)}</ul>
-      </div>
-        <footer class="foot">
-          <button type="button" class="primary" onClick=${() => go(isWords ? nextNo : `dialog-${unit}`)}>${isWords ? 'Nächste Lektion' : 'Dialog hören'}</button>
-          <button type="button" class="plain" onClick=${() => go('heute')}>Fertig für jetzt</button>
-        </footer></div>`
-  }
+  if (finished) return html`<div class="session">${children(missed.current)}</div>`
   const ex = queue[pos]
   return html`<div class="session">
       <${Progress} value=${pos} max=${Math.max(total, queue.length)} onClose=${() => (pos > 3 ? setLeaving(true) : go(back))} />
-      ${leaving && html`<div class="tip" role="alertdialog" aria-label="Lektion beenden"><b>Lektion beenden?</b> Sie zählt erst, wenn du sie zu Ende machst.<div class="row"><button type="button" ref=${(b) => b?.focus()} onClick=${() => setLeaving(false)}>Weiterlernen</button><button type="button" onClick=${() => go(back)}>Beenden</button></div></div>`}
+      ${leaving && html`<div class="tip" role="alertdialog" aria-label=${`${what} beenden`}><b>${what} beenden?</b> Sie zählt erst, wenn du sie zu Ende machst.<div class="row"><button type="button" ref=${(b) => b?.focus()} onClick=${() => setLeaving(false)}>Weiterlernen</button><button type="button" onClick=${() => go(back)}>Beenden</button></div></div>`}
       <${View} key=${pos} ex=${ex} done=${(ok) => {
         if (!ok) {
           if ('w' in ex) missed.current.add(ex.w.hanzi)
-          if (ok === false) setQueue([...queue, again(ex)]) // Falsches kommt am Ende noch einmal
+          if (ok === false) setQueue([...queue, again(ex)])
         }
         setPos(pos + 1)
       }} />
     </div>`
+}
+
+export function Lesson({ unit, no }) {
+  const u = UNITS[unit - 1],
+    isWords = no <= u.lessons.length
+  const save = (missed) =>
+    update((s) => ({
+      lessons: { ...s.lessons, [`${unit}-${no}`]: dayKey() },
+      cards: isWords ? u.lessons[no - 1].reduce((c, w) => learn(c, w.hanzi, !missed.has(w.hanzi)), s.cards) : s.cards,
+    }))
+  const ws = isWords ? u.lessons[no - 1] : []
+  const nextNo = no <= u.lessons.length ? `lektion-${unit}-${no + 1}` : unit < UNITS.length ? `einheit-${unit + 1}` : 'heute'
+  return html`<${Run} back=${`einheit-${unit}`} what="Lektion" make=${() => (isWords ? lesson(u, no) : sentences(u))} onDone=${save}>${(missed) => html`<div class="stage done">
+        <div class="seal" aria-hidden="true"><${Zh}>好</${Zh}></div>
+        <h2>${isWords ? `${ws.length} Wörter gelernt` : 'Einheit geschafft'}</h2>
+        <p class="muted">${isWords ? 'Du siehst sie in den nächsten Tagen in der Wiederholung wieder.' : 'Hör als Nächstes den Dialog der Einheit. Du kennst jetzt jedes Wort darin.'}</p>
+        <ul class="list">${ws.map((w) => html`<li key=${w.hanzi}><${Play} word=${w} /><${Zh}>${w.hanzi}</${Zh}><span><${Pinyin} syls=${w.syls} /><small>${w.de}</small></span>${missed.has(w.hanzi) && html`<em>üben</em>`}</li>`)}</ul>
+      </div>
+        <footer class="foot">
+          <button type="button" class="primary" onClick=${() => go(isWords ? nextNo : `dialog-${unit}`)}>${isWords ? 'Nächste Lektion' : 'Dialog hören'}</button>
+          <button type="button" class="plain" onClick=${() => go('heute')}>Fertig für jetzt</button>
+        </footer>`}</${Run}>`
 }

@@ -2,9 +2,22 @@ import { html } from '../lib/html.js'
 import { hostOf, isRare, likeness, ROLES, sign, twins, usesOf } from '../lib/signs.js'
 import { useStrokes } from '../lib/strokes.js'
 import shapes from '../content/shapes.js'
-import { go, Pinyin, Zh } from './bits.js'
+import { DICT } from '../content/course.js'
+import { playKey, playWord, quiet } from '../lib/audio.js'
+import { syllableOf } from '../lib/blocks.js'
+import { go, Icon, Pinyin, Zh } from './bits.js'
 
 export const open = (zh) => go(`baustein-${encodeURIComponent(zh)}`)
+
+/** Ein Zeichen vorlesen: als Kurswort, sonst mit der Silbenaufnahme. null, wenn es keine gibt */
+export const hearSign = (c) => {
+  const w = DICT.get(c), key = w ? null : syllableOf(c)
+  return w ? () => playWord(w) : key ? () => playKey('syllables', key) : null
+}
+export const SignPlay = ({ c, big }) => {
+  const f = hearSign(c)
+  return f && html`<button type="button" class=${big ? 'play big' : 'play'} aria-label="Anhören" onClick=${() => quiet(f())}><${Icon} n="play" size=${big ? 34 : 22} /></button>`
+}
 
 /** Umriss einiger Striche, damit sich ein Bauteil aus dem Zeichen ausschneiden lässt */
 function box(paths) {
