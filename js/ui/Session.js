@@ -9,6 +9,7 @@ import { check } from '../lib/pinyin.js'
 import { learn } from '../lib/srs.js'
 import { countAnswer, dayKey, update } from '../lib/store.js'
 import { Say } from './Say.js'
+import { Draw } from './Draw.js'
 import { Pieces } from './Blocks.js'
 import { Brief, Glyph, hearSign, PartGlyph, SignPlay, Story, Tree } from './Signs.js'
 import { sign } from '../lib/signs.js'
@@ -247,10 +248,10 @@ export function Run({ make, back, what, onDone, children }) {
   return html`<div class="session">
       <${Progress} value=${pos} max=${Math.max(total, queue.length)} onClose=${() => (pos > 3 ? setLeaving(true) : go(back))} />
       ${leaving && html`<div class="tip" role="alertdialog" aria-label=${`${what} beenden`}><b>${what} beenden?</b> Sie zählt erst, wenn du sie zu Ende machst.<div class="row"><button type="button" ref=${(b) => b?.focus()} onClick=${() => setLeaving(false)}>Weiterlernen</button><button type="button" onClick=${() => go(back)}>Beenden</button></div></div>`}
-      <${View} key=${pos} ex=${ex} done=${(ok) => {
+      <${ex.t === 'draw' ? Draw : View} key=${pos} ex=${ex} done=${(ok) => {
         if (!ok) {
           if ('w' in ex) missed.current.add(ex.w.hanzi)
-          if (ok === false) setQueue([...queue, again(ex)])
+          if (ok === false) setQueue((q) => [...q, again(ex)])
         }
         setPos(pos + 1)
       }} />

@@ -6,7 +6,8 @@ import { bare, DICT, EXTRA, levelOf, LEVELS, NAME_WORDS, TALKS, UNITS, VOICES, W
 import { blockRound, explain, FAMILIES, family, gloss, pieces, sounds, syllableOf } from '../js/lib/blocks.js'
 import shapes from '../js/content/shapes.js'
 import { hostOf, isRare, isSign, likeness, sign, signRound, SIGNS as SIGNS_ALL, syllable, usesOf } from '../js/lib/signs.js'
-import { clash, learnRound, marked, nextSteps, oldRound, oldSteps, ready, signsAt, wordsAt } from '../js/lib/learn.js'
+import { align, assign, judge, suggest } from '../js/lib/ink.js'
+import { clash, drawMarks, drawn, drawRound, drawWords, learnRound, marked, nextSteps, oldRound, oldSteps, ready, signsAt, wordsAt } from '../js/lib/learn.js'
 import { buildOk, lesson, levelTest, listenRound, role, search, sentences, speakRound } from '../js/lib/exercises.js'
 import { contour } from '../js/lib/pitch.js'
 
@@ -233,6 +234,64 @@ describe('Radikale und Klangteile', () => {
           if (e.t === 'theme') for (const o of e.opts) expect(o.parts.some((p) => p.c === e.w.c), `${e.w.c} in ${o.c}`).toBe(o === e.right)
         }
       }
+  })
+})
+
+describe('Aus dem Kopf schreiben', () => {
+  const data = json('strokes')
+  // Saubere Zeichnung: verkleinert, verschoben, leicht verzerrt
+  const ink = (c) => data[c].medians.map((m, i) => m.map(([x, y]) => [x * 0.55 + 130 + (i % 3) * 6, (900 - y) * 0.6 + 90 - (i % 2) * 7]))
+  const chars = Object.keys(data)
+  it('erkennt jedes Kurszeichen und schlägt es vor', () => {
+    for (const c of chars) {
+      const r = judge(ink(c), c, data)
+      expect(r.ok && r.order && !r.turned && !r.missing.length, c).toBe(true)
+    }
+    for (const c of chars.filter((_, i) => i % 5 === 0)) expect(suggest(ink(c), data).map((x) => x.c).includes(c), c).toBe(true)
+  })
+  it('bemerkt fehlende und überzählige Striche', () => {
+    for (const c of chars.filter((x, i) => i % 4 === 0 && data[x].medians.length > 1)) {
+      const less = judge(ink(c).slice(0, -1), c, data)
+      expect(less.ok, c).toBe(false)
+      expect(less.missing, c).toHaveLength(1)
+      const more = judge([...ink(c), [[100, 100], [600, 600]]], c, data)
+      expect(more.ok, c).toBe(false)
+      expect(more.extra, c).toBe(1)
+    }
+  })
+  it('lässt andere Reihenfolge und Richtung gelten, sagt es aber', () => {
+    const a = ink('好')
+    const r = judge([a[3], a[4], a[5], a[0], a[1], a[2]], '好', data)
+    expect(r.ok).toBe(true)
+    expect(r.order).toBe(false)
+    const b = ink('十')
+    b[0].reverse()
+    expect(judge(b, '十', data).ok).toBe(true)
+    expect(judge(b, '十', data).turned).toBe(1)
+  })
+  it('unterscheidet ähnliche Zeichen', () => {
+    for (const [x, c] of [['人', '八'], ['未', '末'], ['天', '夫'], ['己', '已'], ['牛', '午'], ['大', '太']])
+      if (data[x] && data[c]) expect(judge(ink(x), c, data).ok, `${x} als ${c}`).toBe(false)
+  })
+  it('verkraftet Kleckse und leere Zeichnungen', () => {
+    for (const x of [[[[5, 5]]], [[[5, 5], [5, 5]]], [[[1, 1], [900, 900]], [[3, 3]]]]) for (const c of ['一', '好', '国']) expect(typeof judge(x, c, data).ok).toBe('boolean')
+    expect(suggest([], data)).toEqual([])
+    expect(align([], data['好'])).toEqual([])
+    expect(assign([[1, 0, 9], [0, 5, 9], [9, 9, 1]])).toEqual([1, 0, 2])
+  })
+  it('wiederholt, was noch nicht sitzt', () => {
+    for (const l of LEVELS) for (const mode of ['z', 'w', 'zw']) {
+      const all = drawWords(l, mode)
+      for (const w of all) for (const c of w.hanzi) expect(!!data[c], c).toBe(true)
+      const a = drawRound(l, mode, {})
+      expect(new Set(a.map((x) => x.w)).size).toBe(8)
+      a[1].helped = true
+      const done = drawMarks({}, a, new Set([a[0].w.hanzi]), '2026-12-26')
+      expect(a.filter((x) => drawn(x.w, done) === 'no').length).toBe(2)
+      const b = drawRound(l, mode, done).map((x) => x.w)
+      expect(b.includes(a[0].w) && b.includes(a[1].w) && !b.includes(a[2].w)).toBe(true)
+      expect(drawRound(l, mode, drawMarks({}, all.map((w) => ({ w })), new Set(), '2026-12-26'))).toHaveLength(8)
+    }
   })
 })
 

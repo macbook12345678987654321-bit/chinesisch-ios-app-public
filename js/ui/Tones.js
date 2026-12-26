@@ -42,6 +42,7 @@ export function Tones() {
       <h2>Wörter verstehen</h2>
       <button type="button" class="tile" onClick=${() => go('aufbau')}><span><b>Aufbau lernen</b><small>Erst einzelne Zeichen, dann ganze Wörter daraus</small></span><span class="tilezh"><${Zh}>女+子</${Zh}></span></button>
       <button type="button" class="tile" onClick=${() => go('bausteine')}><span><b>Wortbausteine</b><small>Zum Nachschlagen: Wörter, Radikale, Klangteile, Familien</small></span><span class="tilezh"><${Zh}>氵+可</${Zh}></span></button>
+      <button type="button" class="tile" onClick=${() => go('auswendig')}><span><b>Aus dem Kopf schreiben</b><small>Deutsch lesen, Zeichen ohne Vorlage zeichnen</small></span><span class="tilezh"><${Icon} n="write" size=${30} /></span></button>
       <h2>Töne</h2>
       <section class="modes">
         <button type="button" onClick=${() => go('toene-einzeln')}><span><${ToneMark} tone=${2} size=${44} /></span><b>Einzelne Töne</b><small>Zwei Stimmen, vier Töne</small></button>

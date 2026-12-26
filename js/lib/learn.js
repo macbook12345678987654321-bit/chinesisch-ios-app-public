@@ -83,3 +83,16 @@ export function oldSteps(lv, mode, done) {
 }
 export const oldRound = (steps, lv) => steps.map(({ c, w }, i) => (c ? (i % 2 ? gist : make)(c, lv) : (i % 2 ? sense : join)(w, lv)))
 export const marked = (lessons, steps, day) => ({ ...lessons, ...Object.fromEntries(steps.map((x) => [keyOf(x), day])) })
+
+// --- Aus dem Kopf schreiben. Stand unter lessons: 's:好' = 'Tag ok' oder 'Tag no' ---
+const drawKey = (w) => `s:${w.hanzi}`
+export const drawWords = (lv, mode) => WORDS.filter((w) => levelOf(w) === lv && !w.name && mode.includes([...w.hanzi].length > 1 ? 'w' : 'z'))
+export const drawn = (w, done) => done[drawKey(w)]?.split(' ')[1]
+/** Acht Wörter: zuerst höchstens vier, die noch nicht saßen, dann neue ungefähr in Kursreihenfolge, dann die ältesten gekonnten */
+export function drawRound(lv, mode, done) {
+  const all = drawWords(lv, mode), old = (r) => shuffled(all.filter((w) => drawn(w, done) === r)).sort((a, b) => done[drawKey(a)].localeCompare(done[drawKey(b)]))
+  const weak = old('no'), fresh = shuffled(all.filter((w) => !drawn(w, done)).slice(0, 20))
+  const list = [...weak.slice(0, 4), ...fresh, ...weak.slice(4), ...old('ok')].slice(0, 8)
+  return shuffled(list).map((w) => ({ t: 'draw', w }))
+}
+export const drawMarks = (lessons, list, missed, day) => ({ ...lessons, ...Object.fromEntries(list.map((x) => [drawKey(x.w), `${day} ${missed.has(x.w.hanzi) || x.helped ? 'no' : 'ok'}`])) })

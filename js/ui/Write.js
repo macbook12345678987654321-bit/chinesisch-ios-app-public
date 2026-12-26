@@ -5,7 +5,7 @@ import { WORDS } from '../content/course.js'
 import { playWord, quiet } from '../lib/audio.js'
 import { strokes } from '../lib/strokes.js'
 import { countAnswer, useStore } from '../lib/store.js'
-import { Icon, Pinyin, Play, Top, Zh } from './bits.js'
+import { go, Icon, Pinyin, Play, Top, Zh } from './bits.js'
 
 const ALL = (() => {
   const m = new Map()
@@ -67,6 +67,7 @@ export function Write({ start }) {
   }, [c])
 
   return html`<main><${Top} title="Schreiben" />
+      <button type="button" class="tile" onClick=${() => go('auswendig')}><span><b>Aus dem Kopf schreiben</b><small>Deutsch lesen, ohne Vorlage zeichnen</small></span><${Icon} n="right" /></button>
       <div class="writehead"><${Play} word=${w} /><p><${Zh}>${w.hanzi}</${Zh}> <${Pinyin} syls=${w.syls} /><small>${w.de}</small></p></div>
       <div class="grid-box"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" /></svg><div ref=${box} class="pad" role="img" aria-label=${`Schreibfeld für ${c}`} /></div>
       <p class="muted center" role="status">${msg}</p>

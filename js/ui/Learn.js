@@ -6,6 +6,7 @@ import { count, learnRound, marked, nextSteps, oldRound, oldSteps, ready, signsA
 import { sign } from '../lib/signs.js'
 import { dayKey, getState, update, useStore } from '../lib/store.js'
 import { levelNow } from './Blocks.js'
+import { Picks } from './Draw.js'
 import { Run } from './Session.js'
 import { Glyph, open, SignPlay } from './Signs.js'
 import { go, Icon, Pinyin, Play, Top, Zh } from './bits.js'
@@ -23,18 +24,10 @@ export function Learn() {
   last = level
   const signs = signsAt(level), words = wordsAt(level), done = s.lessons
   const steps = nextSteps(level, mode, done), old = oldSteps(level, mode, done)
-  // Ein Haken bleibt immer gesetzt: Wer den letzten entfernt, bekommt den anderen.
-  const tick = (k) => (e) => {
-    const other = k === 'z' ? 'w' : 'z', on = { [k]: e.target.checked, [other]: mode.includes(other) || !e.target.checked }
-    update((y) => ({ settings: { ...y.settings, build: (on.z ? 'z' : '') + (on.w ? 'w' : '') } }))
-  }
   const bar = (name, list) => { const n = count(list, done); return html`<li><span>${name}</span><div><i style=${{ width: `${(n / list.length) * 100}%` }} /></div><b>${n} von ${list.length}</b></li>` }
   return html`<main><${Top} title="Aufbau lernen" back="toene" />
       <div class="seg" role="group" aria-label="Stufe">${LEVELS.map((l) => html`<button type="button" key=${l} aria-pressed=${l === level} onClick=${() => setLevel(l)}>HSK ${l}</button>`)}</div>
-      <section class="settings picks">
-        <label><span><b>Einzelne Zeichen</b><small><${Zh}>好</${Zh}> = <${Zh}>女</${Zh}> + <${Zh}>子</${Zh}></small></span><input type="checkbox" checked=${mode.includes('z')} onChange=${tick('z')} /></label>
-        <label><span><b>Ganze Wörter</b><small><${Zh}>你好</${Zh}> = <${Zh}>你</${Zh}> + <${Zh}>好</${Zh}></small></span><input type="checkbox" checked=${mode.includes('w')} onChange=${tick('w')} /></label>
-      </section>
+      <${Picks} value=${mode} onChange=${(build) => update((y) => ({ settings: { ...y.settings, build } }))} z=${html`<${Zh}>好</${Zh}> = <${Zh}>女</${Zh}> + <${Zh}>子</${Zh}>`} w=${html`<${Zh}>你好</${Zh}> = <${Zh}>你</${Zh}> + <${Zh}>好</${Zh}>`} />
       <p class="muted">${HOW[mode]}</p>
       ${steps.length ? html`<button type="button" class="primary learnnext" onClick=${() => go(`aufbaurunde-${level}-neu`)}><span>${old.length ? 'Weiterlernen' : 'Anfangen'}</span><span class="nextup">${steps.map((x, i) => html`<${Zh} key=${i}>${x.c ?? x.w.hanzi}</${Zh}>`)}</span></button>` : html`<p class="tip"><b>HSK ${level} geschafft.</b> Du hast hier alles gelernt. Wiederhole es ab und zu.</p>`}
       ${old.length > 0 && html`<div class="row"><button type="button" onClick=${() => go(`aufbaurunde-${level}-alt`)}>Gelerntes wiederholen</button></div>`}
