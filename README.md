@@ -7,7 +7,7 @@ Eine Lern-App fürs iPhone: HSK 1 bis 3 nach dem neuen Lehrplan, mit Schwerpunkt
 - **Wiederholen:** Lesen, Hören und Pinyin schreiben, geplant mit FSRS
 - **Gespräche:** 24 Alltagsgespräche zum Zuhören (Café, Taxi, Arzt, Wohnung …) mit den Wörtern bis HSK 2, neue Wörter vorab, Fragen und Rollen zum Mitsprechen
 - **Aufbau lernen:** Schritt für Schritt mit zwei Schaltern: einzelne Zeichen (好 = 女 + 子), ganze Wörter (你好 = 你 + 好) oder beides, dann immer erst die Zeichen und gleich danach das Wort. Gelerntes wird abgehakt und lässt sich wiederholen
-- **Aus dem Kopf schreiben:** Du liest das deutsche Wort und zeichnest es in ein leeres Feld. Die App erkennt Form, fehlende Striche, Reihenfolge und Richtung direkt auf dem Gerät. Zuschaltbar: Vorschläge passender Zeichen, der nächste Strich, die Aussprache
+- **Aus dem Kopf schreiben:** Du liest das deutsche Wort und zeichnest es in ein leeres Feld. Wer es nicht weiß, fährt es Strich für Strich nach und versucht es dann noch einmal. Die App erkennt Form, fehlende Striche, Reihenfolge und Richtung direkt auf dem Gerät. Zuschaltbar: Vorschläge passender Zeichen, der nächste Strich, die Aussprache
 - **Wortbausteine:** alle 638 mehrsilbigen Wörter in Teile zerlegt und alle 654 Zeichen weiter bis zu den Radikalen. Farben zeigen im Zeichen, welcher Teil die Bedeutung gibt (氵 Wasser, 亻 Mensch), welcher nur den Klang und welcher bloß Form ist. Dazu Listen der Radikale und Klangteile und Übungsrunden
 - **Verstehen:** Sätze nur nach Gehör, dazu 61 Dialoge mit je zwei Verständnisfragen
 - **Sprechen:** einzelne Sätze oder eine Rolle im Dialog, aufnehmen und direkt mit dem Vorbild vergleichen

@@ -142,3 +142,11 @@ export function align(ink, d) {
   const a = at(ink.map(resample)), b = at(model(d)), f = b.s / a.s
   return ink.map((s) => s.map(([x, y]) => [(x - a.mx) * f + b.mx, (y - a.my) * f + b.my]))
 }
+/** Folgt ein Strich der Vorlage an Ort und Stelle? 'ok', 'turned' (falsch herum) oder 'off' */
+export function follows(stroke, d, i) {
+  const a = resample(stroke), b = model(d)[i], there = gap(a, b), back = gap(flip(a), b)
+  if (Math.min(there, back) > 115) return 'off'
+  return back < there ? 'turned' : 'ok'
+}
+/** Wo der Strich beginnt */
+export const startOf = (d, i) => { const [x, y] = d.medians[i][0]; return [x, 900 - y] }

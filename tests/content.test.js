@@ -6,7 +6,7 @@ import { bare, DICT, EXTRA, levelOf, LEVELS, NAME_WORDS, TALKS, UNITS, VOICES, W
 import { blockRound, explain, FAMILIES, family, gloss, pieces, sounds, syllableOf } from '../js/lib/blocks.js'
 import shapes from '../js/content/shapes.js'
 import { hostOf, isRare, isSign, likeness, sign, signRound, SIGNS as SIGNS_ALL, syllable, usesOf } from '../js/lib/signs.js'
-import { align, assign, judge, suggest } from '../js/lib/ink.js'
+import { align, assign, follows, judge, suggest } from '../js/lib/ink.js'
 import { clash, drawMarks, drawn, drawRound, drawWords, learnRound, marked, nextSteps, oldRound, oldSteps, ready, signsAt, wordsAt } from '../js/lib/learn.js'
 import { buildOk, lesson, levelTest, listenRound, role, search, sentences, speakRound } from '../js/lib/exercises.js'
 import { contour } from '../js/lib/pitch.js'
@@ -268,6 +268,14 @@ describe('Aus dem Kopf schreiben', () => {
     b[0].reverse()
     expect(judge(b, '十', data).ok).toBe(true)
     expect(judge(b, '十', data).turned).toBe(1)
+  })
+  it('prüft beim Nachfahren Ort und Richtung jedes Strichs', () => {
+    for (const c of chars) data[c].medians.forEach((m, i) => {
+      const s = m.map(([x, y]) => [x + 35, 900 - y - 30])
+      expect(follows(s, data[c], i), `${c} ${i}`).toBe('ok')
+      expect(follows(s.map(([x, y]) => [x + 300, y]), data[c], i), `${c} ${i}`).toBe('off')
+    })
+    expect(follows([[850, 450], [150, 480]], data['一'], 0)).toBe('turned')
   })
   it('unterscheidet ähnliche Zeichen', () => {
     for (const [x, c] of [['人', '八'], ['未', '末'], ['天', '夫'], ['己', '已'], ['牛', '午'], ['大', '太']])

@@ -2,7 +2,7 @@ import { html } from '../lib/html.js'
 import { useEffect, useMemo, useRef, useState } from '../vendor/preact-hooks.js'
 import { DICT, LEVELS } from '../content/course.js'
 import { playWord, quiet } from '../lib/audio.js'
-import { align, judge, suggest } from '../lib/ink.js'
+import { align, follows, judge, startOf, suggest } from '../lib/ink.js'
 import { clash, drawMarks, drawn, drawRound, drawWords } from '../lib/learn.js'
 import { countAnswer, dayKey, getState, update, useStore } from '../lib/store.js'
 import { strokes, useStrokes } from '../lib/strokes.js'
@@ -50,7 +50,6 @@ const Order = ({ d }) => html`<ol class="order" aria-label="Reihenfolge der Stri
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 function comment(r, ink, total) {
-  if (r.gave) return 'Schau dir die Striche an und zeichne es gleich selbst.'
   if (r.ok) return [r.turned && `${count(r.turned, 'Strich', 'Striche')} andersherum gezogen.`, !r.order && 'Die Reihenfolge der Striche ist anders.'].filter(Boolean).join(' ')
   if (r.other) return html`Das sieht eher aus wie <${Zh}>${r.other}</${Zh}>.`
   if (ink.length !== total) return `Es sind ${count(total, 'Strich', 'Striche')}, du hast ${ink.length}.`
@@ -65,6 +64,7 @@ export function Draw({ ex, done }) {
   const [failed, setFailed] = useState(false)
   const [at, setAt] = useState(0), [ink, setInk] = useState([]), [res, setRes] = useState(null)
   const [guide, setGuide] = useState(null), [sound, setSound] = useState(false), [note, setNote] = useState(null)
+  const [trace, setTrace] = useState(null) // beim Nachfahren: Zahl der fertigen Striche
   const wrong = useRef(false), next = useRef(null)
   const c = chars[at], d = data?.[c], last = at === chars.length - 1
   useEffect(() => { strokes().catch(() => setFailed(true)) }, [])
@@ -91,7 +91,7 @@ export function Draw({ ex, done }) {
     ex.helped = true
     show(x === c ? { ok: true, order: true, turned: 0, bad: [], missing: [], picked: true } : { ok: false, other: x, bad: [], missing: [], picked: true })
   }
-  const clean = () => { setInk([]); setRes(null); setGuide(null); setNote(null) }
+  const clean = () => { setInk([]); setRes(null); setGuide(null); setNote(null); setTrace(null) }
   const step = (ok) => {
     if (!ok) wrong.current = true
     if (!last) return clean(), setAt(at + 1)
@@ -99,25 +99,37 @@ export function Draw({ ex, done }) {
     done(!wrong.current)
   }
   const again = () => { wrong.current = true; clean() }
+  const learn = () => { again(); setTrace(0); quiet(playWord(w)) }
+  const follow = (s) => {
+    const r = follows(s, d, trace)
+    if (r !== 'ok') return setNote(r === 'turned' ? 'Andersherum: Fang am Punkt an.' : 'Fahr den blauen Strich nach. Fang am Punkt an.')
+    setNote(null)
+    setTrace(trace + 1)
+  }
+  const total = d?.strokes.length, tracing = trace !== null, traced = tracing && trace >= total
   const own = res && d && !res.picked ? align(ink, d) : ink
   const bad = new Set([...(res?.bad ?? []), ...(res?.missing ?? [])])
   const syl = w.syls.length === chars.length && [w.syls[at]]
 
   if (failed && !data) return html`<div class="stage"><h2>Die Strichdaten konnten nicht geladen werden.</h2><p class="muted">Öffne die App einmal mit Internet.</p></div>`
   return html`<div class="stage draw">
-      <div class="ask4"><p class="muted">Schreib auf Chinesisch${chars.length > 1 && `, Zeichen ${at + 1} von ${chars.length}`}</p><h2>${w.de}</h2>
-        ${(chars.length > 1 || res) && html`<p class="slots">${chars.map((x, i) => html`<span key=${i} class=${i === at ? 'now' : ''}>${i < at || (i === at && res) ? html`<${Zh}>${x}</${Zh}>` : ''}</span>`)}${(sound || (res && last)) ? html`<${Pinyin} syls=${w.syls} />` : res && syl && html`<${Pinyin} syls=${syl} />`}</p>`}
-        ${sound && !res && chars.length === 1 && html`<p class="pinyin"><${Pinyin} syls=${w.syls} /></p>`}
+      <div class="ask4"><p class="muted">${tracing ? 'Fahr die Striche nach' : 'Schreib auf Chinesisch'}${chars.length > 1 && `, Zeichen ${at + 1} von ${chars.length}`}</p><h2>${w.de}</h2>
+        ${(chars.length > 1 || res || tracing) && html`<p class="slots">${chars.map((x, i) => html`<span key=${i} class=${i === at ? 'now' : ''}>${i < at || (i === at && (res || tracing)) ? html`<${Zh}>${x}</${Zh}>` : ''}</span>`)}${(sound || (res && last)) ? html`<${Pinyin} syls=${w.syls} />` : (res || tracing) && syl && html`<${Pinyin} syls=${syl} />`}</p>`}
+        ${sound && !res && !tracing && chars.length === 1 && html`<p class="pinyin"><${Pinyin} syls=${w.syls} /></p>`}
       </div>
-      <${Pad} ink=${res?.picked ? [] : own} locked=${!!res || !d} label="Zeichenfeld" onStroke=${(s) => { setInk((x) => [...x, s]); setGuide(null); setNote(null) }}>
+      <${Pad} ink=${res?.picked ? [] : own} locked=${!!res || !d || traced} label=${tracing ? 'Feld zum Nachfahren' : 'Zeichenfeld'} onStroke=${tracing ? follow : (s) => { setInk((x) => [...x, s]); setGuide(null); setNote(null) }}>
         ${res && d && html`<${Shape} d=${d} cls=${(i) => (bad.has(i) ? 'miss' : 'model')} />`}
+        ${tracing && d && html`<${Shape} d=${d} cls=${(i) => (i < trace ? 'model' : i === trace ? 'guide' : 'rest')} />${!traced && html`<circle class="start" cx=${startOf(d, trace)[0]} cy=${startOf(d, trace)[1]} r="26" />`}`}
         ${guide !== null && d && html`<${Shape} d=${d} cls=${(i) => i === guide && 'guide'} />`}
       </${Pad}>
       ${note && html`<p class="tip" role="status">${note}</p>`}
       ${
-        res
+        tracing
+          ? html`<p class="center" role="status">${traced ? 'Geschafft. Jetzt ohne Vorlage.' : `Strich ${trace + 1} von ${total}`}</p>
+          <div class="row"><button type="button" disabled=${!trace} onClick=${() => { setTrace(0); setNote(null) }}>Von vorn</button><button type="button" onClick=${() => quiet(playWord(w))}>Anhören</button></div>`
+          : res
           ? html`${d && (!res.ok || !res.order || res.turned > 0) && html`<${Order} d=${d} />`}
-          ${!res.ok && html`<div class="row"><button type="button" onClick=${again}>Noch einmal zeichnen</button>${!res.gave && !res.picked && html`<button type="button" onClick=${() => setRes({ ok: true, order: true, turned: 0, bad: [], missing: [] })}>War doch richtig</button>`}</div>`}
+          ${!res.ok && html`<div class="row"><button type="button" onClick=${learn}>Nachfahren</button><button type="button" onClick=${again}>Noch einmal</button></div>${!res.picked && html`<div class="row"><button type="button" onClick=${() => setRes({ ok: true, order: true, turned: 0, bad: [], missing: [] })}>War doch richtig</button></div>`}`}
           ${res.ok && last && html`<div class="hearit"><${Play} word=${w} /></div>`}`
           : html`<div class="row"><button type="button" disabled=${!ink.length} onClick=${() => setInk(ink.slice(0, -1))}>Strich zurück</button><button type="button" disabled=${!ink.length} onClick=${() => setInk([])}>Alles löschen</button></div>
           <section class="settings"><label><span>Vorschläge</span><input type="checkbox" checked=${hints} onChange=${(e) => setting({ hints: e.target.checked })} /></label></section>
@@ -127,8 +139,10 @@ export function Draw({ ex, done }) {
     </div>
     ${
       res
-        ? html`<footer class=${res.ok ? 'foot row1 ok' : 'foot row1 bad'}><p role="status"><b>${res.gave ? 'So geht es' : res.ok ? 'Richtig' : 'Noch nicht'}</b><span>${comment(res, ink, d?.strokes.length)}</span></p><button type="button" ref=${next} class="primary" onClick=${() => step(res.ok)}>Weiter</button></footer>`
-        : html`<footer class="foot pair"><button type="button" onClick=${() => { setInk([]); show({ gave: true, ok: false, bad: [], missing: [] }) }}>Weiß ich nicht</button><button type="button" class="primary" disabled=${!ink.length || !d} onClick=${check}>Prüfen</button></footer>`
+        ? html`<footer class=${res.ok ? 'foot row1 ok' : 'foot row1 bad'}><p role="status"><b>${res.ok ? 'Richtig' : 'Noch nicht'}</b><span>${comment(res, ink, d?.strokes.length)}</span></p><button type="button" ref=${next} class="primary" onClick=${() => step(res.ok)}>Weiter</button></footer>`
+        : tracing
+          ? html`<footer class="foot pair"><button type="button" onClick=${() => step(false)}>Überspringen</button><button type="button" class="primary" onClick=${clean}>Ohne Vorlage</button></footer>`
+          : html`<footer class="foot pair"><button type="button" disabled=${!d} onClick=${learn}>Weiß ich nicht</button><button type="button" class="primary" disabled=${!ink.length || !d} onClick=${check}>Prüfen</button></footer>`
     }`
 }
 
